@@ -232,3 +232,73 @@ Implemented tools:
 - **Offline Paid Registration Workflow:** Paid events do not charge cards online in v1; registrations are explicitly recorded as `PAYMENT_PENDING` with offline payment instructions, and organizers mark them `CONFIRMED` once verified.
 - **Single-User per Organization UI:** Data model supports multi-user organizations (`UserRole`), while v1 self-serve signup provisions one owner account per organization.
 - **Production Deployment:** Deployment manifests (`render.yaml`, `frontend/vercel.json`) are provided; live URLs require connecting a Render + Vercel account with production environment variables.
+
+---
+
+## 11. REST API Reference
+
+All protected routes require `Authorization: Bearer <jwt_token>`.
+
+| Group | Method & Path | Description |
+|---|---|---|
+| **Health** | `GET /health` | Service, PostgreSQL, and MCP status check |
+| **Auth** | `POST /api/auth/register` | Create organization + owner account, returns JWT |
+| **Auth** | `POST /api/auth/login` | Authenticate user, returns JWT + profile |
+| **Auth** | `POST /api/auth/logout` | Client session sign-out |
+| **Auth** | `GET /api/auth/me` | Current user and organization profile |
+| **Events** | `GET /api/events` | List organization events (`status`, `category`, `search`) |
+| **Events** | `POST /api/events` | Create event (draft or published) |
+| **Events** | `GET /api/events/:eventId` | Full event details, sessions, and registrations |
+| **Events** | `PATCH /api/events/:eventId` | Update event fields |
+| **Events** | `POST /api/events/:eventId/publish` | Validate and publish event |
+| **Events** | `POST /api/events/:eventId/unpublish` | Revert event to draft |
+| **Events** | `POST /api/events/:eventId/duplicate` | Clone event and its sessions as a draft |
+| **Events** | `DELETE /api/events/:eventId` | Delete event |
+| **Sessions** | `GET /api/events/:eventId/sessions` | List chronological event sessions |
+| **Sessions** | `POST /api/events/:eventId/sessions` | Add session to event |
+| **Sessions** | `PATCH /api/events/:eventId/sessions/:sessionId` | Update session details |
+| **Sessions** | `DELETE /api/events/:eventId/sessions/:sessionId` | Delete session |
+| **Registrations** | `GET /api/registrations` | List registrations (`eventId`, `status`, `search`) |
+| **Registrations** | `PATCH /api/registrations/:registrationId/status` | Update status (`CONFIRMED`, `PAYMENT_PENDING`, `CANCELLED`) |
+| **Analytics** | `GET /api/analytics/overview` | Dashboard KPIs, performance, upcoming events, activity |
+| **Analytics** | `GET /api/analytics/events/:eventId` | Single-event registration & fee breakdown |
+| **Settings** | `PATCH /api/settings/profile` | Update user name and organization details |
+| **Settings** | `POST /api/settings/password` | Change account password |
+| **Settings** | `GET /api/settings/mcp-tokens` | List active MCP tokens and endpoint URL |
+| **Settings** | `POST /api/settings/mcp-tokens` | Generate scoped `ef_live_...` MCP token |
+| **Settings** | `DELETE /api/settings/mcp-tokens/:tokenId` | Revoke an MCP token |
+| **Public** | `GET /api/public/events/:slugOrId` | Public published event details & schedule |
+| **Public** | `POST /api/public/events/:slugOrId/register` | Public participant registration |
+| **MCP** | `POST /mcp` | Streamable HTTP MCP endpoint (`Authorization: Bearer ef_live_...`) |
+
+---
+
+## 12. Production Deployment Guide (Render + Vercel)
+
+### Step 1: Deploy Backend & PostgreSQL on Render
+1. Log in to [Render](https://render.com) → **New + → Blueprint**.
+2. Connect your GitHub repository (`Tejamanoj/eventflow-mcp-platform`).
+3. Render reads `render.yaml` and provisions:
+   - `eventflow-db` (Managed PostgreSQL)
+   - `eventflow-backend` (Node.js web service running `npx prisma migrate deploy` and `npm start`)
+4. Once `eventflow-backend` is live, note its URL (e.g., `https://eventflow-backend.onrender.com`).
+5. *(Optional)* In Render's **Shell** tab for `eventflow-backend`, run `npm run prisma:seed` to create the demo account (`demo@eventflow.in` / `EventFlow@2026`).
+
+### Step 2: Deploy Frontend on Vercel
+1. Log in to [Vercel](https://vercel.com) → **Add New Project** → import `Tejamanoj/eventflow-mcp-platform`.
+2. Set **Root Directory** to `frontend`.
+3. Add Environment Variable:
+   - `VITE_API_URL` = `https://<your-render-backend>.onrender.com`
+4. Deploy and note your Vercel URL (e.g., `https://eventflow-app.vercel.app`).
+
+### Step 3: Sync Production Environment Variables on Render
+In Render → `eventflow-backend` → **Environment**, set:
+- `APP_BASE_URL` = `https://<your-vercel-app>.vercel.app`
+- `API_BASE_URL` = `https://<your-render-backend>.onrender.com`
+- `CORS_ORIGINS` = `https://<your-vercel-app>.vercel.app`
+
+Save changes so Render restarts with production URLs.
+
+### Step 4: Verify Production Health & Remote MCP
+1. Visit `https://<your-render-backend>.onrender.com/health` → confirm HTTP `200` and `"database": "connected"`.
+2. Log in to your Vercel frontend → **Settings** → **Generate MCP Token** → follow [MCP_SETUP.md](./MCP_SETUP.md) to connect Claude to `https://<your-render-backend>.onrender.com/mcp`.
