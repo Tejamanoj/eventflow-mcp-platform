@@ -114,7 +114,7 @@ export function AnalyticsPage() {
                 </div>
                 <div className="h-3 w-full overflow-hidden rounded-full bg-rose-100">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#800020] to-rose-600"
+                    className="h-full rounded-full bg-gradient-to-r from-[#B84A62] to-rose-400"
                     style={{ width: `${Math.min(100, ev.utilizationPercent)}%` }}
                   />
                 </div>
@@ -163,7 +163,7 @@ export function AnalyticsPage() {
               </div>
               <div className="rounded-xl bg-rose-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Remaining Seats</p>
-                <p className="mt-1 text-xl font-extrabold text-[#800020]">
+                <p className="mt-1 text-xl font-extrabold text-[#9F3A52]">
                   {eventAnalytics.remainingSeats}
                 </p>
               </div>

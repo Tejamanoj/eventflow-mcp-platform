@@ -9,10 +9,10 @@ interface StatCardProps {
 }
 
 const ACCENT_MAP = {
-  indigo: 'bg-[#800020] text-white shadow-[0_3px_0_0_#4C0519]',
-  emerald: 'bg-emerald-600 text-white shadow-[0_3px_0_0_#065F46]',
-  amber: 'bg-amber-500 text-white shadow-[0_3px_0_0_#B45309]',
-  violet: 'bg-rose-100 text-[#800020] shadow-[0_3px_0_0_#FECDD3]',
+  indigo: 'bg-[#B84A62] text-white shadow-[0_3px_0_0_#8F3247]',
+  emerald: 'bg-emerald-500 text-white shadow-[0_3px_0_0_#047857]',
+  amber: 'bg-amber-400 text-slate-900 shadow-[0_3px_0_0_#D97706]',
+  violet: 'bg-rose-100 text-[#9F3A52] shadow-[0_3px_0_0_#F4C2CF]',
 };
 
 export function StatCard({ label, value, subtext, icon: Icon, accent = 'indigo' }: StatCardProps) {
@@ -20,7 +20,7 @@ export function StatCard({ label, value, subtext, icon: Icon, accent = 'indigo' 
     <div className="card-3d p-5 hover:-translate-y-0.5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-rose-900/60">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-rose-700/75">
             {label}
           </p>
           <p className="mt-2 text-2xl font-extrabold tracking-tight tabular-nums text-slate-900">

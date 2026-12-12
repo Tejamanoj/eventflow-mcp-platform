@@ -33,125 +33,110 @@ export function DashboardLayout() {
     navigate('/login');
   };
 
-  const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#5C0B22] px-4 py-5 text-rose-100">
-      <div>
-        <div className="flex items-center justify-between px-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border-b-4 border-rose-200 bg-white text-[#800020] shadow-md">
-              <PlugZap className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-base font-extrabold tracking-tight text-white">EventFlow</span>
-              <span className="block text-[11px] font-medium text-rose-200">
-                Claude MCP Studio
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-1 text-rose-200 hover:bg-white/10 lg:hidden"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="mt-6 rounded-2xl border border-rose-300/25 bg-[#460719] px-3.5 py-3 shadow-[0_4px_0_0_rgba(0,0,0,0.22)]">
-          <p className="truncate text-xs font-bold text-white">
-            {user?.organization.name}
-          </p>
-          <div className="mt-1 flex items-center justify-between">
-            <span className="text-[11px] font-medium text-rose-200">
-              {user?.organization.plan} Plan
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-white">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-              Live
-            </span>
-          </div>
-        </div>
-
-        <nav className="mt-6 space-y-1.5">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
-                    isActive
-                      ? 'border-b-4 border-rose-200 bg-white text-[#800020] shadow-md'
-                      : 'text-rose-100/85 hover:bg-white/10 hover:text-white'
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </nav>
-      </div>
-
-      <div className="border-t border-rose-300/20 pt-4">
-        <div className="mb-3 px-2">
-          <p className="truncate text-sm font-bold text-white">{user?.name}</p>
-          <p className="truncate text-xs text-rose-200/80">{user?.email}</p>
-        </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-rose-100 transition hover:bg-white/15 hover:text-white"
-        >
-          <LogOut className="h-4 w-4" />
-          <span>Sign out</span>
-        </button>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="min-h-screen bg-[#FFF9FA]">
-      {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r-2 border-rose-950/30 bg-[#5C0B22] shadow-xl lg:block">
-        {sidebarContent}
-      </aside>
+    <div className="min-h-screen bg-gradient-to-b from-[#FFF7F9] via-[#FFFDFD] to-white">
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-rose-200/70 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Brand */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="rounded-xl p-2 text-[#B84A62] hover:bg-rose-50 lg:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white shadow-sm">
+                <PlugZap className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="text-base font-extrabold tracking-tight text-[#9F3A52]">
+                  EventFlow
+                </span>
+                <span className="hidden text-[11px] font-medium text-rose-500 sm:block">
+                  {user?.organization.name} · {user?.organization.plan}
+                </span>
+              </div>
+            </div>
+          </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-rose-950/50 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="relative z-10 w-64 bg-[#5C0B22] shadow-2xl">
-            {sidebarContent}
-          </aside>
+          {/* Center Horizontal Pill Navigation (Desktop) */}
+          <nav className="hidden items-center gap-1 rounded-2xl border border-rose-100 bg-[#FFF7F9] p-1 shadow-inner lg:flex">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+                      isActive
+                        ? 'border-b-2 border-[#8F3247] bg-[#B84A62] text-white shadow-sm'
+                        : 'text-slate-600 hover:bg-white hover:text-[#9F3A52]'
+                    }`
+                  }
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          {/* Right User & Sign out */}
+          <div className="flex items-center gap-3">
+            <div className="hidden text-right sm:block">
+              <p className="text-xs font-bold text-slate-800">{user?.name}</p>
+              <p className="text-[11px] text-slate-500">{user?.email}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="btn-3d-white inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
+          </div>
         </div>
-      ) : null}
+
+        {/* Mobile Dropdown Nav */}
+        {mobileOpen ? (
+          <nav className="border-t border-rose-100 bg-white px-4 py-3 lg:hidden">
+            <div className="grid grid-cols-2 gap-2">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold ${
+                        isActive
+                          ? 'bg-[#B84A62] text-white'
+                          : 'bg-rose-50/50 text-slate-700 hover:bg-rose-50'
+                      }`
+                    }
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          </nav>
+        ) : null}
+      </header>
 
       {/* Main Content */}
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b-2 border-rose-100 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-1.5 text-[#800020] hover:bg-rose-50"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-          <span className="text-sm font-extrabold tracking-tight text-[#800020]">EventFlow</span>
-          <div className="w-8" />
-        </header>
-
-        <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-          <Outlet />
-        </main>
-      </div>
+      <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+        <Outlet />
+      </main>
     </div>
   );
 }

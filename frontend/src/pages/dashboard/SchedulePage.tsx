@@ -165,8 +165,62 @@ export function SchedulePage() {
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Left: Session Form */}
-          <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-1">
+          {/* Left: Chronological Timeline (Swapped position) */}
+          <div className="card-3d p-6 lg:order-1 lg:col-span-2">
+            <h2 className="text-base font-extrabold text-slate-900">
+              Chronological Agenda ({sessions.length})
+            </h2>
+
+            {sessions.length === 0 ? (
+              <p className="mt-6 text-sm text-slate-500">
+                No sessions scheduled for this event yet. Add one on the right or ask Claude via
+                MCP (`create_event_session`).
+              </p>
+            ) : (
+              <div className="mt-5 space-y-4">
+                {sessions.map((session) => (
+                  <div
+                    key={session.id}
+                    className="flex items-start justify-between gap-4 rounded-xl border border-rose-200/80 bg-[#FFF7F9] p-4 shadow-[0_3px_0_0_#F7DCE3]"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-[#B84A62] px-2.5 py-0.5 text-xs font-bold text-white">
+                          {session.startTime} – {session.endTime}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+                          <UserCheck className="h-3.5 w-3.5 text-slate-400" />
+                          {session.speaker}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 text-sm font-bold text-slate-900">{session.title}</h3>
+                      <p className="mt-1 text-xs text-slate-600">{session.description}</p>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => handleEdit(session)}
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-100 hover:text-slate-800"
+                      >
+                        <Edit3 className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(session.id)}
+                        className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-100 hover:text-rose-700"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Session Form (Swapped position) */}
+          <div className="card-3d p-6 lg:order-2 lg:col-span-1">
             <h2 className="text-base font-bold text-slate-900">
               {editingSession ? 'Edit Session' : 'Add Session'}
             </h2>
@@ -264,59 +318,7 @@ export function SchedulePage() {
             </form>
           </div>
 
-          {/* Right: Chronological Timeline */}
-          <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-2">
-            <h2 className="text-base font-bold text-slate-900">
-              Chronological Agenda ({sessions.length})
-            </h2>
-
-            {sessions.length === 0 ? (
-              <p className="mt-6 text-sm text-slate-500">
-                No sessions scheduled for this event yet. Add one on the left or ask Claude via
-                MCP (`create_event_session`).
-              </p>
-            ) : (
-              <div className="mt-5 space-y-4">
-                {sessions.map((session) => (
-                  <div
-                    key={session.id}
-                    className="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#800020] px-2.5 py-0.5 text-xs font-bold text-white">
-                          {session.startTime} – {session.endTime}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                          <UserCheck className="h-3.5 w-3.5 text-slate-400" />
-                          {session.speaker}
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-sm font-bold text-slate-900">{session.title}</h3>
-                      <p className="mt-1 text-xs text-slate-600">{session.description}</p>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => handleEdit(session)}
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-800"
-                      >
-                        <Edit3 className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(session.id)}
-                        className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-50 hover:text-rose-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* End Right Session Form */}
         </div>
       )}
     </div>

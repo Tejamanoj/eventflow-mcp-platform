@@ -44,54 +44,18 @@ export function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#FFF9FA] lg:grid-cols-2">
-      {/* Left Maroon 3D Panel */}
-      <div className="hidden flex-col justify-between bg-[#5C0B22] p-12 text-rose-100 lg:flex">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border-b-4 border-rose-200 bg-white text-[#800020]">
-            <PlugZap className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-extrabold tracking-tight text-white">EventFlow</span>
-        </Link>
-
-        <div className="max-w-md space-y-6 rounded-3xl border-2 border-rose-300/25 bg-[#460719] p-8 shadow-[10px_12px_0_0_rgba(0,0,0,0.25)]">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white">
-            Manage events by talking to Claude.
-          </h2>
-          <p className="text-sm leading-relaxed text-rose-100/80">
-            Every event, session, and attendee registration syncs directly between your
-            organizer dashboard and Claude&apos;s remote MCP tools.
-          </p>
-          <ul className="space-y-3 text-sm text-white">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-rose-300" />
-              Real PostgreSQL persistence with audit logs
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-rose-300" />
-              Instant public registration pages (`/e/slug`)
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-rose-300" />
-              Scoped remote MCP tokens in Settings
-            </li>
-          </ul>
-        </div>
-
-        <p className="text-xs text-rose-200/70">Zero embedded AI · Powered by MCP</p>
-      </div>
-
-      {/* Right Form */}
+    <div className="grid min-h-screen bg-gradient-to-br from-[#FFF5F7] via-white to-[#FFF9FA] lg:grid-cols-2">
+      {/* Left Form (Swapped position) */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="card-3d w-full max-w-md p-8">
-          <div className="flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#800020] text-white">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white">
               <PlugZap className="h-5 w-5" />
             </div>
-            <span className="text-lg font-extrabold text-[#800020]">EventFlow</span>
-          </div>
+            <span className="text-lg font-extrabold text-[#9F3A52]">EventFlow</span>
+          </Link>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 lg:mt-0">
+          <h1 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-900">
             Sign in to your workspace
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -111,7 +75,7 @@ export function LoginPage() {
                 type="email"
                 {...register('email')}
                 placeholder="demo@eventflow.in"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.email ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>
@@ -124,7 +88,7 @@ export function LoginPage() {
                 type="password"
                 {...register('password')}
                 placeholder="••••••••"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.password ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
@@ -150,10 +114,40 @@ export function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-slate-600">
             Don&apos;t have an organization account?{' '}
-            <Link to="/register" className="font-bold text-[#800020] hover:underline">
+            <Link to="/register" className="font-bold text-[#9F3A52] hover:underline">
               Create one
             </Link>
           </p>
+        </div>
+      </div>
+
+      {/* Right Light Maroon 3D Showcase */}
+      <div className="hidden flex-col justify-center bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
+        <div className="mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
+          <span className="inline-block rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+            Claude + MCP Ready
+          </span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Manage events by talking to Claude.
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600">
+            Every event, session, and attendee registration syncs directly between your
+            organizer dashboard and Claude&apos;s remote MCP tools.
+          </p>
+          <ul className="space-y-3 text-sm font-medium text-slate-700">
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+              Real PostgreSQL persistence with audit logs
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+              Instant public registration pages (`/e/slug`)
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+              One-click Claude.ai Connector URL in Settings
+            </li>
+          </ul>
         </div>
       </div>
     </div>

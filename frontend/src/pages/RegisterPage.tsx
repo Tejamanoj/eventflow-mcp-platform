@@ -40,49 +40,18 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#FFF9FA] lg:grid-cols-2">
-      {/* Left Maroon 3D Panel */}
-      <div className="hidden flex-col justify-between bg-[#5C0B22] p-12 text-rose-100 lg:flex">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border-b-4 border-rose-200 bg-white text-[#800020]">
-            <PlugZap className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-extrabold tracking-tight text-white">EventFlow</span>
-        </Link>
-
-        <div className="max-w-md space-y-6 rounded-3xl border-2 border-rose-300/25 bg-[#460719] p-8 shadow-[10px_12px_0_0_rgba(0,0,0,0.25)]">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white">
-            Launch your event workspace in 30 seconds.
-          </h2>
-          <p className="text-sm leading-relaxed text-rose-100/80">
-            Built for college tech societies, hackathons, workshops, and startup communities.
-          </p>
-          <ul className="space-y-3 text-sm text-white">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-rose-300" />
-              Free tier includes 10 events &amp; 500 seats/event
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-rose-300" />
-              Connect Claude.ai or Claude Desktop in 1 click
-            </li>
-          </ul>
-        </div>
-
-        <p className="text-xs text-rose-200/70">Zero embedded AI · Powered by MCP</p>
-      </div>
-
-      {/* Right Form */}
+    <div className="grid min-h-screen bg-gradient-to-br from-[#FFF5F7] via-white to-[#FFF9FA] lg:grid-cols-2">
+      {/* Left Form (Swapped position) */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="card-3d w-full max-w-md p-8">
-          <div className="flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#800020] text-white">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white">
               <PlugZap className="h-5 w-5" />
             </div>
-            <span className="text-lg font-extrabold text-[#800020]">EventFlow</span>
-          </div>
+            <span className="text-lg font-extrabold text-[#9F3A52]">EventFlow</span>
+          </Link>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 lg:mt-0">
+          <h1 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-900">
             Create organizer account
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -102,7 +71,7 @@ export function RegisterPage() {
                 type="text"
                 {...register('name')}
                 placeholder="Aarav Sharma"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.name ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.name.message}</p>
@@ -117,7 +86,7 @@ export function RegisterPage() {
                 type="text"
                 {...register('organizationName')}
                 placeholder="SRM Tech Society"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.organizationName ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.organizationName.message}</p>
@@ -130,7 +99,7 @@ export function RegisterPage() {
                 type="email"
                 {...register('email')}
                 placeholder="organizer@college.edu"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.email ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.email.message}</p>
@@ -143,7 +112,7 @@ export function RegisterPage() {
                 type="password"
                 {...register('password')}
                 placeholder="Minimum 8 characters"
-                className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3.5 py-2.5 text-sm focus:border-[#800020] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-[#B84A62] focus:outline-none focus:ring-2 focus:ring-[#B84A62]/20"
               />
               {errors.password ? (
                 <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>
@@ -161,10 +130,35 @@ export function RegisterPage() {
 
           <p className="mt-6 text-center text-sm text-slate-600">
             Already registered?{' '}
-            <Link to="/login" className="font-bold text-[#800020] hover:underline">
+            <Link to="/login" className="font-bold text-[#9F3A52] hover:underline">
               Sign in
             </Link>
           </p>
+        </div>
+      </div>
+
+      {/* Right Light Maroon 3D Showcase */}
+      <div className="hidden flex-col justify-center bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
+        <div className="mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
+          <span className="inline-block rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+            Free Forever Starter
+          </span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+            Launch your event workspace in 30 seconds.
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-600">
+            Built for college tech societies, hackathons, workshops, and startup communities.
+          </p>
+          <ul className="space-y-3 text-sm font-medium text-slate-700">
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+              Free tier includes 10 events &amp; 500 seats/event
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+              Connect Claude.ai or Claude Desktop in 1 click
+            </li>
+          </ul>
         </div>
       </div>
     </div>

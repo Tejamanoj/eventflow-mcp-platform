@@ -175,8 +175,8 @@ export function EventsPage() {
               onClick={() => setStatusFilter(status)}
               className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                 statusFilter === status
-                  ? 'bg-[#800020] text-white shadow-[0_2px_0_0_#4C0519]'
-                  : 'bg-rose-50 text-[#800020] hover:bg-rose-100'
+                  ? 'bg-[#B84A62] text-white shadow-[0_2px_0_0_#8F3247]'
+                  : 'bg-rose-50 text-[#9F3A52] hover:bg-rose-100'
               }`}
             >
               {status === 'ALL' ? 'All' : status}
@@ -235,12 +235,12 @@ export function EventsPage() {
                     </div>
                     <Link
                       to={`/dashboard/events/${event.id}`}
-                      className="mt-2 block truncate text-lg font-extrabold text-slate-900 hover:text-[#800020]"
+                      className="mt-2 block truncate text-lg font-extrabold text-slate-900 hover:text-[#B84A62]"
                     >
                       {event.title}
                     </Link>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-[#800020] px-2.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_0_#4C0519]">
+                  <span className="shrink-0 rounded-lg bg-[#B84A62] px-2.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_0_#8F3247]">
                     {formatInr(event.registrationFeeInr)}
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function EventsPage() {
                     <Link
                       to={`/e/${event.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#800020] hover:bg-rose-100"
+                      className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#9F3A52] hover:bg-rose-100"
                     >
                       Public
                       <ExternalLink className="h-3 w-3" />

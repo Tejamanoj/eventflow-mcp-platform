@@ -40,7 +40,7 @@ export function RegistrationStatusBadge({ status }: { status: RegistrationStatus
 
 export function ActivitySourceBadge({ source }: { source: ActivitySource }) {
   const styles: Record<ActivitySource, string> = {
-    MCP: 'bg-rose-50 text-[#800020] ring-rose-300',
+    MCP: 'bg-rose-50 text-[#9F3A52] ring-rose-300',
     DASHBOARD: 'bg-slate-100 text-slate-700 ring-slate-300',
     PUBLIC: 'bg-amber-50 text-amber-800 ring-amber-300',
   };

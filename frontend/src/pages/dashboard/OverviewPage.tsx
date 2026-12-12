@@ -76,7 +76,7 @@ export function OverviewPage() {
             to="/dashboard/settings"
             className="btn-3d-white inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold"
           >
-            <PlugZap className="h-4 w-4 text-[#800020]" />
+            <PlugZap className="h-4 w-4 text-[#B84A62]" />
             Connect Claude MCP
           </Link>
           <Link
@@ -121,47 +121,27 @@ export function OverviewPage() {
         />
       </div>
 
-      {/* Registration Breakdown + Performance */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="card-3d p-6 lg:col-span-2">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-slate-900">Event Performance &amp; Capacity</h2>
-            <Link
-              to="/dashboard/analytics"
-              className="text-xs font-bold text-[#800020] hover:underline"
-            >
-              Full Analytics
-            </Link>
+      {/* Recent Activity & Upcoming Events (Moved above Performance) */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="card-3d p-6">
+          <div className="flex items-center gap-2">
+            <Activity className="h-4 w-4 text-[#B84A62]" />
+            <h2 className="text-base font-extrabold text-slate-900">Recent Activity</h2>
           </div>
 
-          {eventPerformance.length === 0 ? (
-            <p className="mt-6 text-sm text-slate-500">
-              No events yet. Create an event in the dashboard or ask Claude via MCP.
-            </p>
+          {recentActivity.length === 0 ? (
+            <p className="mt-6 text-sm text-slate-500">No recent activity logged yet.</p>
           ) : (
-            <div className="mt-5 space-y-4">
-              {eventPerformance.slice(0, 5).map((item) => (
-                <div key={item.id} className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-sm">
-                    <Link
-                      to={`/dashboard/events/${item.id}`}
-                      className="truncate font-semibold text-slate-800 hover:text-[#800020]"
-                    >
-                      {item.title}
-                    </Link>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <EventStatusBadge status={item.status} />
-                      <span className="text-xs font-medium text-slate-600">
-                        {item.activeRegistrations}/{item.capacity} ({item.utilizationPercent}%)
-                      </span>
-                    </div>
+            <div className="mt-4 divide-y divide-rose-100">
+              {recentActivity.slice(0, 6).map((log) => (
+                <div key={log.id} className="py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <ActivitySourceBadge source={log.source} />
+                    <span className="text-[11px] text-slate-400">
+                      {formatDateTime(log.createdAt)}
+                    </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-rose-100">
-                    <div
-                      className="h-full rounded-full bg-[#800020] transition-all"
-                      style={{ width: `${Math.min(100, item.utilizationPercent)}%` }}
-                    />
-                  </div>
+                  <p className="mt-1.5 text-sm text-slate-700">{log.summary}</p>
                 </div>
               ))}
             </div>
@@ -169,40 +149,11 @@ export function OverviewPage() {
         </div>
 
         <div className="card-3d p-6">
-          <h2 className="text-base font-extrabold text-slate-900">Registration Status</h2>
-          <p className="mt-1 text-xs text-slate-500">Real-time database distribution</p>
-
-          <div className="mt-5 space-y-3">
-            <div className="flex items-center justify-between rounded-lg bg-emerald-50/70 px-3.5 py-2.5">
-              <span className="text-sm font-medium text-emerald-900">Confirmed</span>
-              <span className="text-sm font-bold text-emerald-700">
-                {stats.confirmedRegistrations}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg bg-amber-50/70 px-3.5 py-2.5">
-              <span className="text-sm font-medium text-amber-900">Payment Pending</span>
-              <span className="text-sm font-bold text-amber-700">
-                {stats.paymentPendingRegistrations}
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg bg-slate-100 px-3.5 py-2.5">
-              <span className="text-sm font-medium text-slate-700">Cancelled</span>
-              <span className="text-sm font-bold text-slate-600">
-                {stats.cancelledRegistrations}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Upcoming Events & Recent Activity */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="card-3d p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-extrabold text-slate-900">Upcoming Events</h2>
             <Link
               to="/dashboard/events"
-              className="text-xs font-bold text-[#800020] hover:underline"
+              className="text-xs font-bold text-[#B84A62] hover:underline"
             >
               View All
             </Link>
@@ -211,13 +162,13 @@ export function OverviewPage() {
           {upcomingEvents.length === 0 ? (
             <p className="mt-6 text-sm text-slate-500">No upcoming events scheduled.</p>
           ) : (
-            <div className="mt-4 divide-y divide-slate-100">
+            <div className="mt-4 divide-y divide-rose-100">
               {upcomingEvents.map((ev) => (
                 <div key={ev.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
                     <Link
                       to={`/dashboard/events/${ev.id}`}
-                      className="block truncate text-sm font-semibold text-slate-900 hover:text-[#800020]"
+                      className="block truncate text-sm font-semibold text-slate-900 hover:text-[#B84A62]"
                     >
                       {ev.title}
                     </Link>
@@ -236,26 +187,75 @@ export function OverviewPage() {
             </div>
           )}
         </div>
+      </div>
 
+      {/* Registration Breakdown + Performance */}
+      <div className="grid gap-6 lg:grid-cols-3">
         <div className="card-3d p-6">
-          <div className="flex items-center gap-2">
-            <Activity className="h-4 w-4 text-[#800020]" />
-            <h2 className="text-base font-extrabold text-slate-900">Recent Activity</h2>
+          <h2 className="text-base font-extrabold text-slate-900">Registration Status</h2>
+          <p className="mt-1 text-xs text-slate-500">Real-time database distribution</p>
+
+          <div className="mt-5 space-y-3">
+            <div className="flex items-center justify-between rounded-xl bg-emerald-50/70 px-3.5 py-2.5">
+              <span className="text-sm font-medium text-emerald-900">Confirmed</span>
+              <span className="text-sm font-bold text-emerald-700">
+                {stats.confirmedRegistrations}
+              </span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-amber-50/70 px-3.5 py-2.5">
+              <span className="text-sm font-medium text-amber-900">Payment Pending</span>
+              <span className="text-sm font-bold text-amber-700">
+                {stats.paymentPendingRegistrations}
+              </span>
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-rose-50/70 px-3.5 py-2.5">
+              <span className="text-sm font-medium text-slate-700">Cancelled</span>
+              <span className="text-sm font-bold text-slate-600">
+                {stats.cancelledRegistrations}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="card-3d p-6 lg:col-span-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-extrabold text-slate-900">Event Performance &amp; Capacity</h2>
+            <Link
+              to="/dashboard/analytics"
+              className="text-xs font-bold text-[#B84A62] hover:underline"
+            >
+              Full Analytics
+            </Link>
           </div>
 
-          {recentActivity.length === 0 ? (
-            <p className="mt-6 text-sm text-slate-500">No recent activity logged yet.</p>
+          {eventPerformance.length === 0 ? (
+            <p className="mt-6 text-sm text-slate-500">
+              No events yet. Create an event in the dashboard or ask Claude via MCP.
+            </p>
           ) : (
-            <div className="mt-4 divide-y divide-slate-100">
-              {recentActivity.slice(0, 7).map((log) => (
-                <div key={log.id} className="py-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <ActivitySourceBadge source={log.source} />
-                    <span className="text-[11px] text-slate-400">
-                      {formatDateTime(log.createdAt)}
-                    </span>
+            <div className="mt-5 space-y-4">
+              {eventPerformance.slice(0, 5).map((item) => (
+                <div key={item.id} className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <Link
+                      to={`/dashboard/events/${item.id}`}
+                      className="truncate font-semibold text-slate-800 hover:text-[#B84A62]"
+                    >
+                      {item.title}
+                    </Link>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <EventStatusBadge status={item.status} />
+                      <span className="text-xs font-medium text-slate-600">
+                        {item.activeRegistrations}/{item.capacity} ({item.utilizationPercent}%)
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-sm text-slate-700">{log.summary}</p>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-rose-100">
+                    <div
+                      className="h-full rounded-full bg-[#B84A62] transition-all"
+                      style={{ width: `${Math.min(100, item.utilizationPercent)}%` }}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
