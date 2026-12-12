@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlanTier {
+  FREE
+  PRO
+  BUSINESS
+}
+
+enum UserRole {
+  OWNER
+  ORGANIZER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  CONFIRMED
+  PAYMENT_PENDING
+  CANCELLED
+}
+
+enum ActivitySource {
+  DASHBOARD
+  MCP
+  PUBLIC
+}
+
+model Organization {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  plan         PlanTier @default(FREE)
+  contactEmail String?
+  contactPhone String?
+  website      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  users        User[]
+  events       Event[]
+  activityLogs ActivityLog[]
+  mcpTokens    McpToken[]
+
+  @@map("organizations")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           UserRole @default(OWNER)
+  organizationId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  events       Event[]
+  activityLogs ActivityLog[]
+  mcpTokens    McpToken[]
+
+  @@index([organizationId])
+  @@map("users")
+}
+
+model Event {
+  id                   String      @id @default(cuid())
+  organizationId       String
+  createdById          String
+  title                String
+  slug                 String      @unique
+  description          String
+  category             String
+  eventDate            DateTime
+  startTime            String
+  endTime              String
+  venue                String
+  registrationDeadline DateTime
+  capacity             Int
+  registrationFeeInr   Int         @default(0)
+  bannerUrl            String?
+  status               EventStatus @default(DRAFT)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy     User           @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  sessions      EventSession[]
+  registrations Registration[]
+  activityLogs  ActivityLog[]
+
+  @@index([organizationId, status])
+  @@index([eventDate])
+  @@map("events")
+}
+
+model EventSession {
+  id          String   @id @default(cuid())
+  eventId     String
+  title       String
+  description String
+  startTime   String
+  endTime     String
+  speaker     String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, startTime])
+  @@map("event_sessions")
+}
+
+model Registration {
+  id               String             @id @default(cuid())
+  eventId          String
+  participantName  String
+  participantEmail String
+  participantPhone String?
+  affiliation      String?
+  status           RegistrationStatus @default(CONFIRMED)
+  paymentNote      String?
+  registeredAt     DateTime           @default(now())
+  cancelledAt      DateTime?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, participantEmail])
+  @@index([eventId, status])
+  @@map("registrations")
+}
+
+model ActivityLog {
+  id             String         @id @default(cuid())
+  organizationId String
+  userId         String?
+  eventId        String?
+  source         ActivitySource @default(DASHBOARD)
+  action         String
+  summary        String
+  metadata       Json?
+  createdAt      DateTime       @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  event        Event?       @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@map("activity_logs")
+}
+
+model McpToken {
+  id             String    @id @default(cuid())
+  userId         String
+  organizationId String
+  name           String
+  tokenPrefix    String
+  tokenHash      String    @unique
+  lastUsedAt     DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, revokedAt])
+  @@map("mcp_tokens")
+}
