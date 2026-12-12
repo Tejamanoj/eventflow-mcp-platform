@@ -212,19 +212,37 @@ export function SettingsPage() {
         </div>
 
         {newlyCreatedToken ? (
-          <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
-            <p className="text-xs font-bold text-amber-900">
-              Copy your new MCP token now — it will not be shown in full again:
-            </p>
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 font-mono text-xs text-slate-900 border border-amber-200">
-              <span className="truncate">{newlyCreatedToken}</span>
-              <button
-                type="button"
-                onClick={() => copyValue('token', newlyCreatedToken)}
-                className="shrink-0 rounded bg-amber-100 px-2.5 py-1 font-sans text-xs font-semibold text-amber-900 hover:bg-amber-200"
-              >
-                {copiedKey === 'token' ? 'Copied!' : 'Copy Token'}
-              </button>
+          <div className="mt-4 space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
+            <div>
+              <p className="text-xs font-bold text-amber-900">
+                1. Claude.ai Custom Connector URL (paste directly into Claude.ai → Connectors):
+              </p>
+              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-indigo-700">
+                <span className="truncate">{`${mcpEndpoint}?token=${newlyCreatedToken}`}</span>
+                <button
+                  type="button"
+                  onClick={() => copyValue('connectorUrl', `${mcpEndpoint}?token=${newlyCreatedToken}`)}
+                  className="shrink-0 rounded bg-indigo-600 px-2.5 py-1 font-sans text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  {copiedKey === 'connectorUrl' ? 'Copied!' : 'Copy Connector URL'}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold text-amber-900">
+                2. Raw MCP Token (will not be shown in full again):
+              </p>
+              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-slate-900">
+                <span className="truncate">{newlyCreatedToken}</span>
+                <button
+                  type="button"
+                  onClick={() => copyValue('token', newlyCreatedToken)}
+                  className="shrink-0 rounded bg-amber-100 px-2.5 py-1 font-sans text-xs font-semibold text-amber-900 hover:bg-amber-200"
+                >
+                  {copiedKey === 'token' ? 'Copied!' : 'Copy Token'}
+                </button>
+              </div>
             </div>
           </div>
         ) : null}

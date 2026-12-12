@@ -55,8 +55,8 @@ Restart Claude Desktop completely. You will see **eventflow** with 9 active tool
 2. Click **Add custom connector**.
 3. Enter:
    - **Name:** `EventFlow`
-   - **Remote MCP Server URL:** `https://<your-render-backend>.onrender.com/mcp`
-   - **Authentication / Bearer Header:** `Authorization: Bearer <YOUR_EF_LIVE_TOKEN>`
+   - **Remote MCP Server URL:** Copy the **Claude.ai Custom Connector URL** shown in EventFlow **Settings** after generating your token:
+     `https://<your-render-backend>.onrender.com/mcp?token=<YOUR_EF_LIVE_TOKEN>`
 4. Save and enable the connector in a new Claude chat.
 
 ---
