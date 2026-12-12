@@ -140,15 +140,26 @@ export function PublicEventPage() {
         ) : null}
 
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* Left: Registration Card (Swapped position) */}
+          {/* Left: Event Pass Ticket Card */}
           <div className="lg:order-1 lg:col-span-1">
-            <div className="card-3d sticky top-6 p-6">
-              <h2 className="text-lg font-extrabold text-slate-900">Register for Event</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                {event.registrationFeeInr > 0
-                  ? `Fee: ${formatInr(event.registrationFeeInr)} (Offline payment workflow)`
-                  : 'Free entry — instant confirmation'}
-              </p>
+            <div className="card-3d sticky top-6 overflow-hidden">
+              <div className="border-b border-dashed border-rose-200 bg-gradient-to-r from-[#FFF5F7] to-white px-6 py-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9F3A52]">
+                    Official Event Pass
+                  </span>
+                  <span className="rounded-full bg-[#B84A62] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                    {formatInr(event.registrationFeeInr)}
+                  </span>
+                </div>
+                <h2 className="mt-1 text-lg font-extrabold text-slate-900">Register for Event</h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  {event.registrationFeeInr > 0
+                    ? `Fee: ${formatInr(event.registrationFeeInr)} (Offline payment workflow)`
+                    : 'Free entry — instant confirmation'}
+                </p>
+              </div>
+              <div className="p-6">
 
               {event.registrationFeeInr > 0 ? (
                 <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
@@ -263,6 +274,7 @@ export function PublicEventPage() {
                   </button>
                 </form>
               )}
+              </div>
             </div>
           </div>
 

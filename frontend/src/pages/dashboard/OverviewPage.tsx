@@ -290,25 +290,51 @@ export function OverviewPage() {
       {/* Registration Breakdown + Performance */}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="card-3d p-6">
-          <h2 className="text-base font-extrabold text-slate-900">Registration Status</h2>
-          <p className="mt-1 text-xs text-slate-500">Real-time database distribution</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900">Seat &amp; Status Gauge</h2>
+              <p className="mt-0.5 text-xs text-slate-500">Live PostgreSQL utilization</p>
+            </div>
+            {/* SVG Radial Gauge */}
+            <div className="relative flex h-16 w-16 items-center justify-center">
+              <svg className="h-16 w-16 -rotate-90" viewBox="0 0 36 36">
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#FCE7EC"
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#B84A62"
+                  strokeWidth="3.5"
+                  strokeDasharray={`${Math.min(100, stats.overallUtilizationPercent)}, 100`}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="absolute text-xs font-extrabold tabular-nums text-[#9F3A52]">
+                {Math.round(stats.overallUtilizationPercent)}%
+              </span>
+            </div>
+          </div>
 
           <div className="mt-5 space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-emerald-50/70 px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-xl bg-emerald-50/80 px-3.5 py-2.5">
               <span className="text-sm font-medium text-emerald-900">Confirmed</span>
-              <span className="text-sm font-bold text-emerald-700">
+              <span className="text-sm font-bold tabular-nums text-emerald-700">
                 {stats.confirmedRegistrations}
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-amber-50/70 px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-xl bg-amber-50/80 px-3.5 py-2.5">
               <span className="text-sm font-medium text-amber-900">Payment Pending</span>
-              <span className="text-sm font-bold text-amber-700">
+              <span className="text-sm font-bold tabular-nums text-amber-700">
                 {stats.paymentPendingRegistrations}
               </span>
             </div>
             <div className="flex items-center justify-between rounded-xl bg-rose-50/70 px-3.5 py-2.5">
               <span className="text-sm font-medium text-slate-700">Cancelled</span>
-              <span className="text-sm font-bold text-slate-600">
+              <span className="text-sm font-bold tabular-nums text-slate-600">
                 {stats.cancelledRegistrations}
               </span>
             </div>

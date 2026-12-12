@@ -34,9 +34,9 @@ export function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FFF7F9] via-[#FFFDFD] to-white">
+    <div className="bg-dot-grid min-h-screen bg-[#FFFDFD]">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-rose-200/70 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-rose-200/70 bg-white/85 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <div className="flex items-center gap-3">
@@ -48,13 +48,16 @@ export function DashboardLayout() {
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-gradient-to-b from-[#C5546D] to-[#B84A62] text-white shadow-sm">
                 <PlugZap className="h-5 w-5" />
               </div>
               <div>
-                <span className="text-base font-extrabold tracking-tight text-[#9F3A52]">
-                  EventFlow
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-base font-extrabold tracking-tight text-[#9F3A52]">
+                    EventFlow
+                  </span>
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                </div>
                 <span className="hidden text-[11px] font-medium text-rose-500 sm:block">
                   {user?.organization.name} · {user?.organization.plan}
                 </span>
@@ -63,7 +66,7 @@ export function DashboardLayout() {
           </div>
 
           {/* Center Horizontal Pill Navigation (Desktop) */}
-          <nav className="hidden items-center gap-1 rounded-2xl border border-rose-100 bg-[#FFF7F9] p-1 shadow-inner lg:flex">
+          <nav className="hidden items-center gap-1 rounded-2xl border border-rose-200/70 bg-[#FFF7F9] p-1 shadow-inner lg:flex">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               return (

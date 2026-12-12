@@ -8,6 +8,17 @@
     background-color: #fffdfd;
     color: #1e293b;
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
 }
 
 @keyframes floatSlow {
@@ -20,14 +31,24 @@
   }
 }
 
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(1deg);
+  }
+}
+
 @keyframes fadeSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(14px) scale(0.99);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -40,21 +61,44 @@
   }
 }
 
+@keyframes blobDrift {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(18px, -14px) scale(1.06);
+  }
+}
+
 @layer components {
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(184, 74, 98, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
   .card-3d {
-    @apply rounded-2xl border border-rose-200/80 bg-white shadow-[0_6px_0_0_#F7DCE3,0_12px_24px_-8px_rgba(184,74,98,0.12)] transition-all duration-200;
+    @apply rounded-2xl border border-rose-200/80 bg-white/95 shadow-[0_6px_0_0_#F7DCE3,0_14px_28px_-10px_rgba(184,74,98,0.14)] backdrop-blur-sm transition-all duration-200;
+  }
+  .card-glass {
+    @apply rounded-3xl border border-white/80 bg-white/80 shadow-[0_12px_36px_-12px_rgba(159,58,82,0.18)] backdrop-blur-md;
   }
   .btn-3d-maroon {
-    @apply rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#A63E55] active:translate-y-0.5 active:border-b-0;
+    @apply rounded-xl border-b-4 border-[#8F3247] bg-gradient-to-b from-[#C5546D] to-[#B84A62] text-white shadow-[0_6px_16px_-4px_rgba(184,74,98,0.4)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#B84A62] hover:to-[#A63E55] active:translate-y-0.5 active:border-b-0;
   }
   .btn-3d-white {
-    @apply rounded-xl border border-rose-200 border-b-4 bg-white text-[#9F3A52] transition-all duration-150 hover:-translate-y-0.5 hover:bg-rose-50/70 active:translate-y-0.5 active:border-b-2;
+    @apply rounded-xl border border-rose-200 border-b-4 bg-white text-[#9F3A52] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-rose-50/70 active:translate-y-0.5 active:border-b-2;
   }
   .animate-float-slow {
     animation: floatSlow 5s ease-in-out infinite;
   }
   .animate-float-delayed {
     animation: floatSlow 5.5s ease-in-out 1.2s infinite;
+  }
+  .animate-float-reverse {
+    animation: floatReverse 6s ease-in-out 0.6s infinite;
+  }
+  .animate-blob {
+    animation: blobDrift 9s ease-in-out infinite;
   }
   .animate-enter {
     animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;

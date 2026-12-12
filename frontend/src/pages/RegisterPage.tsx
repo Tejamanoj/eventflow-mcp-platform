@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, PlugZap } from 'lucide-react';
+import { CheckCircle2, PlugZap, Sparkles, Terminal } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
 
@@ -40,8 +40,8 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-gradient-to-br from-[#FFF5F7] via-white to-[#FFF9FA] lg:grid-cols-2">
-      {/* Left Form (Swapped position) */}
+    <div className="grid min-h-screen bg-[#FFFDFD] lg:grid-cols-2">
+      {/* Left Form */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="card-3d animate-enter w-full max-w-md p-8">
           <Link to="/" className="flex items-center gap-2.5">
@@ -137,30 +137,41 @@ export function RegisterPage() {
         </div>
       </div>
 
-      {/* Right Light Maroon 3D Showcase */}
-      <div className="relative hidden flex-col justify-center overflow-hidden bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/40 blur-2xl" />
-        <div className="animate-float-slow relative mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
-            <span className="h-2 w-2 animate-ping rounded-full bg-emerald-300" />
-            Free Forever Starter
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Launch your event workspace in 30 seconds.
-          </h2>
-          <p className="text-sm leading-relaxed text-slate-600">
-            Built for college tech societies, hackathons, workshops, and startup communities.
-          </p>
-          <ul className="space-y-3 text-sm font-medium text-slate-700">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
-              Free tier includes 10 events &amp; 500 seats/event
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
-              Connect Claude.ai or Claude Desktop in 1 click
-            </li>
-          </ul>
+      {/* Right Floating 3D Workspace Preview */}
+      <div className="bg-dot-grid relative hidden flex-col justify-center overflow-hidden bg-gradient-to-br from-[#FBE8ED] to-[#F4CED8] p-12 lg:flex">
+        <div className="animate-blob pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
+        <div className="relative mx-auto max-w-md space-y-5">
+          <div className="animate-float-reverse ml-auto w-fit rounded-2xl border border-rose-200 bg-white/95 px-4 py-2 text-xs font-bold text-[#9F3A52] shadow-[0_6px_0_0_#E6B8C4]">
+            <Sparkles className="mr-1.5 inline h-3.5 w-3.5" />
+            9 MCP Tools Included Free
+          </div>
+
+          <div className="animate-float-slow space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_14px_0_0_#D88A9C]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-300" />
+              Free Forever Starter
+            </span>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Launch your event workspace in 30 seconds.
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Built for college tech societies, hackathons, workshops, and startup communities.
+            </p>
+            <ul className="space-y-3 text-sm font-medium text-slate-700">
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+                Free tier includes 10 events &amp; 500 seats/event
+              </li>
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
+                Connect Claude.ai or Claude Desktop in 1 click
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Terminal className="h-4 w-4 text-[#B84A62]" />
+                Streamable HTTP remote MCP endpoint ready
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

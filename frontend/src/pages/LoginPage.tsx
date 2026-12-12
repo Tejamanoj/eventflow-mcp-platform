@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, PlugZap } from 'lucide-react';
+import { CalendarDays, CheckCircle2, MapPin, PlugZap, Terminal, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
 
@@ -44,8 +44,8 @@ export function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-gradient-to-br from-[#FFF5F7] via-white to-[#FFF9FA] lg:grid-cols-2">
-      {/* Left Form (Swapped position) */}
+    <div className="grid min-h-screen bg-[#FFFDFD] lg:grid-cols-2">
+      {/* Left Form */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="card-3d animate-enter w-full max-w-md p-8">
           <Link to="/" className="flex items-center gap-2.5">
@@ -121,36 +121,83 @@ export function LoginPage() {
         </div>
       </div>
 
-      {/* Right Light Maroon 3D Showcase */}
-      <div className="relative hidden flex-col justify-center overflow-hidden bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/40 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-[#B84A62]/15 blur-2xl" />
-        <div className="animate-float-slow relative mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
-            <span className="h-2 w-2 animate-ping rounded-full bg-emerald-300" />
-            Claude + MCP Ready
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            Manage events by talking to Claude.
-          </h2>
-          <p className="text-sm leading-relaxed text-slate-600">
-            Every event, session, and attendee registration syncs directly between your
-            organizer dashboard and Claude&apos;s remote MCP tools.
-          </p>
-          <ul className="space-y-3 text-sm font-medium text-slate-700">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
-              Real PostgreSQL persistence with audit logs
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
-              Instant public registration pages (`/e/slug`)
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#B84A62]" />
-              One-click Claude.ai Connector URL in Settings
-            </li>
-          </ul>
+      {/* Right Interactive Floating 3D Workspace Preview */}
+      <div className="bg-dot-grid relative hidden flex-col justify-center overflow-hidden bg-gradient-to-br from-[#FBE8ED] to-[#F4CED8] p-12 lg:flex">
+        <div className="animate-blob pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
+        <div className="animate-blob pointer-events-none absolute -bottom-16 -left-16 h-72 w-72 rounded-full bg-[#B84A62]/20 blur-3xl" />
+
+        <div className="relative mx-auto w-full max-w-md space-y-4">
+          {/* Floating MCP Call Toast */}
+          <div className="animate-float-reverse ml-auto w-fit rounded-2xl border border-rose-200 bg-white/95 px-4 py-2.5 shadow-[0_6px_0_0_#E6B8C4]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#9F3A52]">
+              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-500" />
+              <Terminal className="h-3.5 w-3.5" />
+              <span>Claude MCP · create_event</span>
+              <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-800">
+                201 OK
+              </span>
+            </div>
+          </div>
+
+          {/* Main Floating Event Card */}
+          <div className="animate-float-slow rounded-3xl border border-rose-200 bg-white/95 p-7 shadow-[10px_14px_0_0_#D88A9C] backdrop-blur-md">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+                <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                Live Sync Active
+              </span>
+              <span className="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-extrabold text-[#9F3A52]">
+                ₹299
+              </span>
+            </div>
+
+            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
+              InnovateX 2027
+            </h2>
+
+            <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+              <p className="flex items-center gap-2">
+                <CalendarDays className="h-3.5 w-3.5 text-[#B84A62]" />
+                March 15, 2027 · 09:00 – 21:00
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 text-[#B84A62]" />
+                SRM University AP
+              </p>
+            </div>
+
+            <div className="mt-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold">
+                <span className="text-slate-600">Registrations</span>
+                <span className="text-[#9F3A52]">148 / 200 (74%)</span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-rose-100">
+                <div className="h-full w-[74%] rounded-full bg-gradient-to-r from-[#B84A62] to-rose-400" />
+              </div>
+            </div>
+
+            <ul className="mt-5 space-y-2 border-t border-rose-100 pt-4 text-xs font-medium text-slate-600">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#B84A62]" />
+                Instant edit &amp; PostgreSQL persistence
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#B84A62]" />
+                One-click Claude.ai Custom Connector URL
+              </li>
+            </ul>
+          </div>
+
+          {/* Floating Registration Chip */}
+          <div className="animate-float-delayed flex w-fit items-center gap-2.5 rounded-2xl border border-rose-200 bg-white/95 px-4 py-2.5 shadow-[0_6px_0_0_#E6B8C4]">
+            <div className="rounded-lg bg-rose-100 p-1.5 text-[#9F3A52]">
+              <Users className="h-3.5 w-3.5" />
+            </div>
+            <div className="text-xs">
+              <p className="font-bold text-slate-800">Priya Nair registered</p>
+              <p className="text-[10px] text-amber-700">Status: PAYMENT_PENDING</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

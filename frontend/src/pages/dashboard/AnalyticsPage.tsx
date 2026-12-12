@@ -56,6 +56,18 @@ export function AnalyticsPage() {
 
   const totalPendingInr = overview.eventPerformance.reduce((sum, e) => sum + e.pendingFeeInr, 0);
   const totalVerifiedInr = overview.eventPerformance.reduce((sum, e) => sum + e.verifiedFeeInr, 0);
+  const totalTrackedRegs =
+    overview.stats.confirmedRegistrations +
+    overview.stats.paymentPendingRegistrations +
+    overview.stats.cancelledRegistrations;
+  const confirmedPct =
+    totalTrackedRegs > 0
+      ? Math.round((overview.stats.confirmedRegistrations / totalTrackedRegs) * 100)
+      : 0;
+  const pendingPct =
+    totalTrackedRegs > 0
+      ? Math.round((overview.stats.paymentPendingRegistrations / totalTrackedRegs) * 100)
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -97,31 +109,77 @@ export function AnalyticsPage() {
         />
       </div>
 
-      {/* Per-event bar comparison */}
-      <div className="card-3d p-6">
-        <h2 className="text-base font-bold text-slate-900">Utilization by Event</h2>
-        {overview.eventPerformance.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">Create an event to inspect utilization.</p>
-        ) : (
-          <div className="mt-5 space-y-4">
-            {overview.eventPerformance.map((ev) => (
-              <div key={ev.id} className="space-y-1.5">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-slate-800">{ev.title}</span>
-                  <span className="text-xs font-medium text-slate-600">
-                    {ev.activeRegistrations} / {ev.capacity} ({ev.utilizationPercent}%)
-                  </span>
+      {/* Per-event bar comparison + Donut Breakdown */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="card-3d p-6 lg:col-span-2">
+          <h2 className="text-base font-bold text-slate-900">Utilization by Event</h2>
+          {overview.eventPerformance.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-500">Create an event to inspect utilization.</p>
+          ) : (
+            <div className="mt-5 space-y-4">
+              {overview.eventPerformance.map((ev) => (
+                <div key={ev.id} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-semibold text-slate-800">{ev.title}</span>
+                    <span className="text-xs font-medium text-slate-600">
+                      {ev.activeRegistrations} / {ev.capacity} ({ev.utilizationPercent}%)
+                    </span>
+                  </div>
+                  <div className="h-3 w-full overflow-hidden rounded-full bg-rose-100">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#B84A62] to-rose-400 transition-all duration-500"
+                      style={{ width: `${Math.min(100, ev.utilizationPercent)}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-rose-100">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#B84A62] to-rose-400"
-                    style={{ width: `${Math.min(100, ev.utilizationPercent)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card-3d flex flex-col items-center justify-center p-6 text-center">
+          <h2 className="text-base font-bold text-slate-900">Registration Mix</h2>
+          <p className="mt-1 text-xs text-slate-500">Confirmed vs Payment Pending</p>
+          <div className="relative mt-5 flex h-32 w-32 items-center justify-center">
+            <svg className="h-32 w-32 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.9155" fill="none" stroke="#F1F5F9" strokeWidth="4" />
+              <circle
+                cx="18"
+                cy="18"
+                r="15.9155"
+                fill="none"
+                stroke="#F59E0B"
+                strokeWidth="4"
+                strokeDasharray={`${confirmedPct + pendingPct}, 100`}
+              />
+              <circle
+                cx="18"
+                cy="18"
+                r="15.9155"
+                fill="none"
+                stroke="#10B981"
+                strokeWidth="4"
+                strokeDasharray={`${confirmedPct}, 100`}
+              />
+            </svg>
+            <div className="absolute">
+              <p className="text-xl font-extrabold tabular-nums text-slate-900">
+                {totalTrackedRegs}
+              </p>
+              <p className="text-[10px] font-semibold uppercase text-slate-400">Total</p>
+            </div>
           </div>
-        )}
+          <div className="mt-5 flex flex-wrap justify-center gap-4 text-xs font-semibold">
+            <span className="flex items-center gap-1.5 text-emerald-700">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              Confirmed ({confirmedPct}%)
+            </span>
+            <span className="flex items-center gap-1.5 text-amber-700">
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+              Pending ({pendingPct}%)
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Single-event drilldown */}

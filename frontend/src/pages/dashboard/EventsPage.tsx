@@ -219,48 +219,63 @@ export function EventsPage() {
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {events.map((event) => (
-            <div
-              key={event.id}
-              className="card-3d flex flex-col justify-between p-5 hover:-translate-y-0.5"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                        {event.category}
-                      </span>
-                      <EventStatusBadge status={event.status as EventStatus} />
+          {events.map((event) => {
+            const pct =
+              event.capacity > 0
+                ? Math.min(100, Math.round((event.activeRegistrationsCount / event.capacity) * 100))
+                : 0;
+            return (
+              <div
+                key={event.id}
+                className="card-3d flex flex-col justify-between overflow-hidden p-5 hover:-translate-y-1"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-[#9F3A52]">
+                          {event.category}
+                        </span>
+                        <EventStatusBadge status={event.status as EventStatus} />
+                      </div>
+                      <Link
+                        to={`/dashboard/events/${event.id}`}
+                        className="mt-2 block truncate text-lg font-extrabold text-slate-900 hover:text-[#B84A62]"
+                      >
+                        {event.title}
+                      </Link>
                     </div>
-                    <Link
-                      to={`/dashboard/events/${event.id}`}
-                      className="mt-2 block truncate text-lg font-extrabold text-slate-900 hover:text-[#B84A62]"
-                    >
-                      {event.title}
-                    </Link>
+                    <span className="shrink-0 rounded-lg bg-[#B84A62] px-2.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_0_#8F3247]">
+                      {formatInr(event.registrationFeeInr)}
+                    </span>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-[#B84A62] px-2.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_0_#8F3247]">
-                    {formatInr(event.registrationFeeInr)}
-                  </span>
-                </div>
 
-                <p className="mt-2 line-clamp-2 text-sm text-slate-600">{event.description}</p>
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-600">{event.description}</p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-500">
-                  <div>
-                    <span className="font-semibold text-slate-700">Date:</span>{' '}
-                    {formatDate(event.eventDate)}
+                  <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-500">
+                    <div>
+                      <span className="font-semibold text-slate-700">Date:</span>{' '}
+                      {formatDate(event.eventDate)}
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-700">Seats:</span>{' '}
+                      {event.activeRegistrationsCount} / {event.capacity}
+                    </div>
+                    <div className="col-span-2 truncate">
+                      <span className="font-semibold text-slate-700">Venue:</span> {event.venue}
+                    </div>
                   </div>
-                  <div>
-                    <span className="font-semibold text-slate-700">Seats:</span>{' '}
-                    {event.activeRegistrationsCount} / {event.capacity}
-                  </div>
-                  <div className="col-span-2 truncate">
-                    <span className="font-semibold text-slate-700">Venue:</span> {event.venue}
+
+                  {/* Capacity progress meter */}
+                  <div className="mt-3">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-rose-100">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#B84A62] to-rose-400 transition-all duration-500"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -337,7 +352,8 @@ export function EventsPage() {
                 ) : null}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
