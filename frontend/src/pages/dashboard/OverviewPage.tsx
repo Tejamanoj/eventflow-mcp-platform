@@ -5,8 +5,11 @@ import {
   ArrowRight,
   CalendarCheck,
   CalendarDays,
+  Check,
+  Copy,
   FileEdit,
   PlugZap,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { apiRequest, ApiError } from '../../lib/api';
@@ -19,6 +22,42 @@ export function OverviewPage() {
   const [data, setData] = useState<DashboardOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [copiedPrompt, setCopiedPrompt] = useState<string | null>(null);
+
+  const CLAUDE_PLAYBOOK = [
+    {
+      id: 'create',
+      label: 'Create Hackathon',
+      tool: 'create_event',
+      prompt:
+        'Create a national-level hackathon called InnovateX 2027 on March 15, 2027 from 09:00 to 21:00, registration deadline March 10, 2027, capacity 200, fee 299 INR, at SRM University AP.',
+    },
+    {
+      id: 'schedule',
+      label: 'Add Agenda Session',
+      tool: 'create_event_session',
+      prompt:
+        'Add an Opening Keynote session to InnovateX 2027 from 09:30 to 10:30 with speaker Dr. Kavitha Rao.',
+    },
+    {
+      id: 'publish',
+      label: 'Publish Event Live',
+      tool: 'publish_event',
+      prompt: 'Publish InnovateX 2027 in EventFlow and share the public registration link.',
+    },
+    {
+      id: 'analytics',
+      label: 'Check Capacity & Stats',
+      tool: 'get_event_analytics',
+      prompt: 'Check the latest details, registrations, and capacity analytics for InnovateX 2027.',
+    },
+  ];
+
+  const handleCopyPrompt = async (id: string, prompt: string) => {
+    await navigator.clipboard.writeText(prompt);
+    setCopiedPrompt(id);
+    setTimeout(() => setCopiedPrompt(null), 1800);
+  };
 
   useEffect(() => {
     let active = true;
@@ -119,6 +158,65 @@ export function OverviewPage() {
           icon={Users}
           accent="violet"
         />
+      </div>
+
+      {/* Unique Claude MCP Prompt Playbook */}
+      <div className="card-3d bg-gradient-to-r from-white via-[#FFF7F9] to-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="rounded-lg bg-[#B84A62] p-1.5 text-white">
+              <Sparkles className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-sm font-extrabold text-slate-900">
+                Claude MCP Prompt Playbook (Zero AI Inside App)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Copy any prompt below and paste it into your connected Claude chat — changes appear here live.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/dashboard/settings"
+            className="text-xs font-bold text-[#9F3A52] hover:underline"
+          >
+            MCP Setup &amp; Token &rarr;
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CLAUDE_PLAYBOOK.map((item) => (
+            <div
+              key={item.id}
+              className="flex flex-col justify-between rounded-xl border border-rose-200/80 bg-white p-3.5 shadow-[0_3px_0_0_#F7DCE3]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-extrabold text-slate-900">{item.label}</span>
+                  <code className="rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold text-[#9F3A52]">
+                    {item.tool}
+                  </code>
+                </div>
+                <p className="mt-1.5 line-clamp-2 text-[11px] text-slate-600">{item.prompt}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyPrompt(item.id, item.prompt)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-[#FFF7F9] px-2.5 py-1.5 text-[11px] font-bold text-[#9F3A52] hover:bg-rose-100"
+              >
+                {copiedPrompt === item.id ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied Prompt!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Copy for Claude
+                  </>
+                )}
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Recent Activity & Upcoming Events (Moved above Performance) */}

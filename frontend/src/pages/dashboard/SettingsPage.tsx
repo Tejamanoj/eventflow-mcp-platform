@@ -168,84 +168,158 @@ export function SettingsPage() {
           </span>
         </div>
 
-        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Remote Streamable HTTP MCP Endpoint
-          </p>
-          <div className="mt-1.5 flex items-center justify-between gap-3">
-            <code className="truncate text-sm font-bold text-[#9F3A52]">{mcpEndpoint}</code>
-            <button
-              type="button"
-              onClick={() => copyValue('endpoint', mcpEndpoint)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              {copiedKey === 'endpoint' ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" /> Copy URL
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mint token */}
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <input
-            type="text"
-            value={tokenLabel}
-            onChange={(e) => setTokenLabel(e.target.value)}
-            placeholder="Token label (e.g. Claude Desktop)"
-            className="min-w-[220px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={handleGenerateToken}
-            className="btn-3d-maroon inline-flex items-center gap-2 px-4 py-2 text-sm font-bold"
-          >
-            <KeyRound className="h-4 w-4" />
-            Generate MCP Token
-          </button>
-        </div>
-
-        {newlyCreatedToken ? (
-          <div className="mt-4 space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
-            <div>
-              <p className="text-xs font-bold text-amber-900">
-                1. Claude.ai Custom Connector URL (paste directly into Claude.ai → Connectors):
+        <div className="mt-5 grid gap-6 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
+            <div className="rounded-xl border border-rose-100 bg-[#FFF7F9] p-3.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Remote Streamable HTTP MCP Endpoint
               </p>
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-[#9F3A52]">
-                <span className="truncate">{`${mcpEndpoint}?token=${newlyCreatedToken}`}</span>
+              <div className="mt-1.5 flex items-center justify-between gap-3">
+                <code className="truncate text-sm font-bold text-[#9F3A52]">{mcpEndpoint}</code>
                 <button
                   type="button"
-                  onClick={() => copyValue('connectorUrl', `${mcpEndpoint}?token=${newlyCreatedToken}`)}
-                  className="btn-3d-maroon shrink-0 px-2.5 py-1 font-sans text-xs font-bold"
+                  onClick={() => copyValue('endpoint', mcpEndpoint)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-rose-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-rose-50"
                 >
-                  {copiedKey === 'connectorUrl' ? 'Copied!' : 'Copy Connector URL'}
+                  {copiedKey === 'endpoint' ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" /> Copy URL
+                    </>
+                  )}
                 </button>
               </div>
             </div>
 
-            <div>
-              <p className="text-xs font-semibold text-amber-900">
-                2. Raw MCP Token (will not be shown in full again):
-              </p>
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-slate-900">
-                <span className="truncate">{newlyCreatedToken}</span>
+            {/* Mint token */}
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                type="text"
+                value={tokenLabel}
+                onChange={(e) => setTokenLabel(e.target.value)}
+                placeholder="Token label (e.g. Claude Desktop)"
+                className="min-w-[220px] flex-1 rounded-xl border border-rose-200 px-3 py-2 text-sm focus:border-[#B84A62] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleGenerateToken}
+                className="btn-3d-maroon inline-flex items-center gap-2 px-4 py-2 text-sm font-bold"
+              >
+                <KeyRound className="h-4 w-4" />
+                Generate MCP Token
+              </button>
+            </div>
+
+            {newlyCreatedToken ? (
+              <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
+                <div>
+                  <p className="text-xs font-bold text-amber-900">
+                    1. Claude.ai Custom Connector URL (paste directly into Claude.ai → Connectors):
+                  </p>
+                  <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-[#9F3A52]">
+                    <span className="truncate">{`${mcpEndpoint}?token=${newlyCreatedToken}`}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        copyValue('connectorUrl', `${mcpEndpoint}?token=${newlyCreatedToken}`)
+                      }
+                      className="btn-3d-maroon shrink-0 px-2.5 py-1 font-sans text-xs font-bold"
+                    >
+                      {copiedKey === 'connectorUrl' ? 'Copied!' : 'Copy Connector URL'}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold text-amber-900">
+                    2. Raw MCP Token (will not be shown in full again):
+                  </p>
+                  <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-slate-900">
+                    <span className="truncate">{newlyCreatedToken}</span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue('token', newlyCreatedToken)}
+                      className="shrink-0 rounded bg-amber-100 px-2.5 py-1 font-sans text-xs font-semibold text-amber-900 hover:bg-amber-200"
+                    >
+                      {copiedKey === 'token' ? 'Copied!' : 'Copy Token'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Step-by-Step Guide right beside the token */}
+          <div className="rounded-2xl border border-rose-200 bg-[#FFF7F9] p-5 shadow-[0_4px_0_0_#F7DCE3] lg:col-span-5">
+            <h3 className="text-sm font-extrabold text-[#9F3A52]">
+              How to Connect with Your Token (4 Steps)
+            </h3>
+            <ol className="mt-3 space-y-2.5 text-xs text-slate-700">
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B84A62] text-[11px] font-bold text-white">
+                  1
+                </span>
+                <span>
+                  Click <strong>Generate MCP Token</strong> on the left to create your scoped key.
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B84A62] text-[11px] font-bold text-white">
+                  2
+                </span>
+                <span>
+                  Click <strong>Copy Connector URL</strong> (it already includes your{' '}
+                  <code>?token=...</code>).
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B84A62] text-[11px] font-bold text-white">
+                  3
+                </span>
+                <span>
+                  In <strong>Claude.ai</strong>, open{' '}
+                  <strong>Settings → Connectors → Add custom connector</strong> and paste the URL.
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B84A62] text-[11px] font-bold text-white">
+                  4
+                </span>
+                <span>
+                  Leave Sign-in as <strong>No sign-in</strong>, click <strong>Add</strong>, and
+                  start managing events in chat!
+                </span>
+              </li>
+            </ol>
+
+            <div className="mt-4 rounded-xl border border-rose-200 bg-white p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  First Prompt to Try
+                </span>
                 <button
                   type="button"
-                  onClick={() => copyValue('token', newlyCreatedToken)}
-                  className="shrink-0 rounded bg-amber-100 px-2.5 py-1 font-sans text-xs font-semibold text-amber-900 hover:bg-amber-200"
+                  onClick={() =>
+                    copyValue(
+                      'samplePrompt',
+                      'Create a national-level hackathon called InnovateX 2027 on March 15, 2027 from 09:00 to 21:00, registration deadline March 10, 2027, capacity 200, registration fee 299 INR, at SRM University AP.',
+                    )
+                  }
+                  className="text-[11px] font-bold text-[#9F3A52] hover:underline"
                 >
-                  {copiedKey === 'token' ? 'Copied!' : 'Copy Token'}
+                  {copiedKey === 'samplePrompt' ? 'Copied!' : 'Copy Prompt'}
                 </button>
               </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                &ldquo;Create a national-level hackathon called InnovateX 2027 on March 15, 2027,
+                capacity 200, fee ₹299 at SRM University AP.&rdquo;
+              </p>
             </div>
           </div>
-        ) : null}
+        </div>
 
         {/* Config snippet */}
         <div className="mt-5">
