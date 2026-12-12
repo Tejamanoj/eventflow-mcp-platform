@@ -74,14 +74,14 @@ export function OverviewPage() {
         <div className="flex items-center gap-3">
           <Link
             to="/dashboard/settings"
-            className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+            className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100"
           >
-            <PlugZap className="h-4 w-4" />
+            <PlugZap className="h-4 w-4 text-teal-600" />
             Connect Claude MCP
           </Link>
           <Link
             to="/dashboard/events"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-slate-800"
           >
             Manage Events
             <ArrowRight className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function OverviewPage() {
             <h2 className="text-base font-bold text-slate-900">Event Performance &amp; Capacity</h2>
             <Link
               to="/dashboard/analytics"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="text-xs font-semibold text-teal-700 hover:text-teal-800"
             >
               Full Analytics
             </Link>
@@ -145,7 +145,7 @@ export function OverviewPage() {
                   <div className="flex items-center justify-between gap-2 text-sm">
                     <Link
                       to={`/dashboard/events/${item.id}`}
-                      className="truncate font-semibold text-slate-800 hover:text-indigo-600"
+                      className="truncate font-semibold text-slate-800 hover:text-teal-700"
                     >
                       {item.title}
                     </Link>
@@ -156,9 +156,9 @@ export function OverviewPage() {
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-stone-100">
                     <div
-                      className="h-full rounded-full bg-indigo-600 transition-all"
+                      className="h-full rounded-full bg-teal-600 transition-all"
                       style={{ width: `${Math.min(100, item.utilizationPercent)}%` }}
                     />
                   </div>
@@ -202,7 +202,7 @@ export function OverviewPage() {
             <h2 className="text-base font-bold text-slate-900">Upcoming Events</h2>
             <Link
               to="/dashboard/events"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="text-xs font-semibold text-teal-700 hover:text-teal-800"
             >
               View All
             </Link>
@@ -217,7 +217,7 @@ export function OverviewPage() {
                   <div className="min-w-0">
                     <Link
                       to={`/dashboard/events/${ev.id}`}
-                      className="block truncate text-sm font-semibold text-slate-900 hover:text-indigo-600"
+                      className="block truncate text-sm font-semibold text-slate-900 hover:text-teal-700"
                     >
                       {ev.title}
                     </Link>
@@ -239,7 +239,7 @@ export function OverviewPage() {
 
         <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2">
-            <Activity className="h-4 w-4 text-indigo-600" />
+            <Activity className="h-4 w-4 text-teal-600" />
             <h2 className="text-base font-bold text-slate-900">Recent Activity</h2>
           </div>
 

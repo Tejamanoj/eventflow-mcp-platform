@@ -90,22 +90,22 @@ export function PublicEventPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-teal-600 border-t-transparent" />
       </div>
     );
   }
 
   if (loadError || !event) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6] px-4 text-center">
         <h1 className="text-2xl font-bold text-slate-900">Event Not Available</h1>
         <p className="mt-2 max-w-md text-sm text-slate-600">
           {loadError || 'This event may still be in draft mode or the link may be incorrect.'}
         </p>
         <Link
           to="/"
-          className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
         >
           Back to EventFlow
         </Link>
@@ -116,11 +116,11 @@ export function PublicEventPage() {
   const registrationClosed = event.isFull || event.isDeadlinePassed;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-[#FAF9F6]">
+      <header className="border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
               <PlugZap className="h-4 w-4" />
             </div>
             <span className="text-sm font-bold text-slate-900">EventFlow</span>
@@ -133,7 +133,7 @@ export function PublicEventPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
         {event.bannerUrl ? (
-          <div className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
+          <div className="mb-8 overflow-hidden rounded-2xl border border-stone-200 bg-slate-900 shadow-sm">
             <img
               src={event.bannerUrl}
               alt={event.title}
@@ -145,12 +145,12 @@ export function PublicEventPage() {
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Left: Details & Schedule */}
           <div className="space-y-6 lg:col-span-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-600/20">
                   {event.category}
                 </span>
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
                   {event.remainingSeats} / {event.capacity} seats available
                 </span>
               </div>
@@ -159,9 +159,9 @@ export function PublicEventPage() {
                 {event.title}
               </h1>
 
-              <div className="mt-6 grid gap-4 border-y border-slate-100 py-5 sm:grid-cols-2">
+              <div className="mt-6 grid gap-4 border-y border-stone-100 py-5 sm:grid-cols-2">
                 <div className="flex items-start gap-3">
-                  <CalendarDays className="mt-0.5 h-5 w-5 text-indigo-600" />
+                  <CalendarDays className="mt-0.5 h-5 w-5 text-teal-600" />
                   <div>
                     <p className="text-xs font-medium uppercase text-slate-500">Date &amp; Time</p>
                     <p className="text-sm font-semibold text-slate-900">
@@ -174,7 +174,7 @@ export function PublicEventPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 text-indigo-600" />
+                  <MapPin className="mt-0.5 h-5 w-5 text-teal-600" />
                   <div>
                     <p className="text-xs font-medium uppercase text-slate-500">Venue</p>
                     <p className="text-sm font-semibold text-slate-900">{event.venue}</p>
@@ -182,7 +182,7 @@ export function PublicEventPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Ticket className="mt-0.5 h-5 w-5 text-indigo-600" />
+                  <Ticket className="mt-0.5 h-5 w-5 text-teal-600" />
                   <div>
                     <p className="text-xs font-medium uppercase text-slate-500">Entry Fee</p>
                     <p className="text-sm font-semibold text-slate-900">
@@ -192,7 +192,7 @@ export function PublicEventPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-5 w-5 text-indigo-600" />
+                  <Users className="mt-0.5 h-5 w-5 text-teal-600" />
                   <div>
                     <p className="text-xs font-medium uppercase text-slate-500">
                       Registration Deadline
@@ -213,9 +213,9 @@ export function PublicEventPage() {
             </div>
 
             {/* Schedule */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-indigo-600" />
+                <Clock className="h-5 w-5 text-teal-600" />
                 <h2 className="text-lg font-bold text-slate-900">Event Schedule</h2>
               </div>
 
@@ -224,10 +224,10 @@ export function PublicEventPage() {
                   {event.sessions.map((session) => (
                     <div
                       key={session.id}
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4"
+                      className="rounded-xl border border-stone-200/80 bg-[#FAF9F6] p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                        <span className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
                           {session.startTime} – {session.endTime}
                         </span>
                         <span className="text-xs font-medium text-slate-500">
@@ -249,7 +249,7 @@ export function PublicEventPage() {
 
           {/* Right: Registration Card */}
           <div className="lg:col-span-1">
-            <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="sticky top-6 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm">
               <h2 className="text-lg font-bold text-slate-900">Register for Event</h2>
               <p className="mt-1 text-xs text-slate-500">
                 {event.registrationFeeInr > 0
@@ -311,7 +311,7 @@ export function PublicEventPage() {
                       type="text"
                       {...register('participantName')}
                       placeholder="Priya Nair"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
                     />
                     {errors.participantName ? (
                       <p className="mt-1 text-xs text-rose-600">
@@ -328,7 +328,7 @@ export function PublicEventPage() {
                       type="email"
                       {...register('participantEmail')}
                       placeholder="priya@university.edu"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
                     />
                     {errors.participantEmail ? (
                       <p className="mt-1 text-xs text-rose-600">
@@ -345,7 +345,7 @@ export function PublicEventPage() {
                       type="tel"
                       {...register('participantPhone')}
                       placeholder="+91 98765 43210"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
                     />
                   </div>
 
@@ -357,14 +357,14 @@ export function PublicEventPage() {
                       type="text"
                       {...register('affiliation')}
                       placeholder="SRM University AP"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                    className="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-50"
                   >
                     {isSubmitting ? 'Submitting...' : 'Complete Registration'}
                   </button>

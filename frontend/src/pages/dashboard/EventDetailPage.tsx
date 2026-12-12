@@ -118,7 +118,7 @@ export function EventDetailPage() {
           <button
             type="button"
             onClick={handleTogglePublish}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
           >
             <Globe className="h-3.5 w-3.5" />
             {event.status === 'PUBLISHED' ? 'Unpublish' : 'Publish Event'}
@@ -127,7 +127,7 @@ export function EventDetailPage() {
             <Link
               to={`/e/${event.slug}`}
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100"
             >
               Public Page
               <ExternalLink className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ export function EventDetailPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <CalendarDays className="h-4 w-4 text-indigo-600" />
+            <CalendarDays className="h-4 w-4 text-teal-600" />
             Event Date
           </div>
           <p className="mt-2 text-sm font-bold text-slate-900">{formatDate(event.eventDate)}</p>
@@ -151,7 +151,7 @@ export function EventDetailPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <MapPin className="h-4 w-4 text-indigo-600" />
+            <MapPin className="h-4 w-4 text-teal-600" />
             Venue
           </div>
           <p className="mt-2 text-sm font-bold text-slate-900">{event.venue}</p>
@@ -172,7 +172,7 @@ export function EventDetailPage() {
 
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <Ticket className="h-4 w-4 text-indigo-600" />
+            <Ticket className="h-4 w-4 text-teal-600" />
             Registration Fee
           </div>
           <p className="mt-2 text-sm font-bold text-slate-900">
@@ -193,14 +193,14 @@ export function EventDetailPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-indigo-600" />
+              <Clock className="h-4 w-4 text-teal-600" />
               <h2 className="text-base font-bold text-slate-900">
                 Schedule ({event.sessions?.length ?? 0})
               </h2>
             </div>
             <Link
               to="/dashboard/schedule"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="text-xs font-semibold text-teal-700 hover:text-teal-800"
             >
               Manage Schedule
             </Link>
@@ -211,7 +211,7 @@ export function EventDetailPage() {
               {event.sessions.map((s) => (
                 <div key={s.id} className="rounded-lg border border-slate-200/80 bg-slate-50 p-3.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-indigo-700">
+                    <span className="font-semibold text-teal-700">
                       {s.startTime} – {s.endTime}
                     </span>
                     <span className="text-slate-500">{s.speaker}</span>
@@ -229,14 +229,14 @@ export function EventDetailPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-indigo-600" />
+              <Users className="h-4 w-4 text-teal-600" />
               <h2 className="text-base font-bold text-slate-900">
                 Attendees ({event.registrations?.length ?? 0})
               </h2>
             </div>
             <Link
               to="/dashboard/registrations"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="text-xs font-semibold text-teal-700 hover:text-teal-800"
             >
               Manage Attendees
             </Link>

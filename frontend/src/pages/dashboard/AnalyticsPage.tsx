@@ -112,9 +112,9 @@ export function AnalyticsPage() {
                     {ev.activeRegistrations} / {ev.capacity} ({ev.utilizationPercent}%)
                   </span>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-stone-100">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-600"
+                    className="h-full rounded-full bg-gradient-to-r from-teal-600 to-emerald-500"
                     style={{ width: `${Math.min(100, ev.utilizationPercent)}%` }}
                   />
                 </div>
@@ -161,9 +161,9 @@ export function AnalyticsPage() {
                   {eventAnalytics.paymentPendingRegistrations}
                 </p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-4">
+              <div className="rounded-lg bg-stone-50 p-4">
                 <p className="text-xs font-medium text-slate-500">Remaining Seats</p>
-                <p className="mt-1 text-xl font-bold text-indigo-700">
+                <p className="mt-1 text-xl font-bold text-teal-700">
                   {eventAnalytics.remainingSeats}
                 </p>
               </div>

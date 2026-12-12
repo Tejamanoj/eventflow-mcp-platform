@@ -148,7 +148,7 @@ export function EventsPage() {
             setFormError(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
         >
           <Plus className="h-4 w-4" />
           New Event
@@ -175,8 +175,8 @@ export function EventsPage() {
               onClick={() => setStatusFilter(status)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 statusFilter === status
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
               }`}
             >
               {status === 'ALL' ? 'All' : status}
@@ -210,7 +210,7 @@ export function EventsPage() {
                 setFormError(null);
                 setIsFormOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
             >
               <Plus className="h-4 w-4" />
               Create Event
@@ -235,12 +235,12 @@ export function EventsPage() {
                     </div>
                     <Link
                       to={`/dashboard/events/${event.id}`}
-                      className="mt-2 block truncate text-lg font-bold text-slate-900 hover:text-indigo-600"
+                      className="mt-2 block truncate text-lg font-bold text-slate-900 hover:text-teal-700"
                     >
                       {event.title}
                     </Link>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
+                  <span className="shrink-0 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800">
                     {formatInr(event.registrationFeeInr)}
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function EventsPage() {
                     <Link
                       to={`/e/${event.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
                     >
                       Public
                       <ExternalLink className="h-3 w-3" />
