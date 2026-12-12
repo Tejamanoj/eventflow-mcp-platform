@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { apiRequest, ApiError } from '../../lib/api';
 import { formatDate, formatInr } from '../../lib/format';
+import { useLiveSync } from '../../lib/useLiveSync';
 import { EventItem } from '../../types';
 import { EventStatusBadge, RegistrationStatusBadge } from '../../components/events/StatusBadge';
 import { EventFormModal, EventFormValues } from '../../components/events/EventFormModal';
@@ -26,23 +27,33 @@ export function EventDetailPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  const loadEvent = useCallback(async () => {
-    if (!id) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await apiRequest<EventItem>(`/api/events/${id}`);
-      setEvent(data);
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to load event details.');
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
+  const loadEvent = useCallback(
+    async (silent = false) => {
+      if (!id) return;
+      if (!silent) setLoading(true);
+      try {
+        const data = await apiRequest<EventItem>(`/api/events/${id}`);
+        setEvent(data);
+        setError(null);
+      } catch (err) {
+        if (!silent) {
+          setError(err instanceof ApiError ? err.message : 'Failed to load event details.');
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [id],
+  );
 
   useEffect(() => {
-    void loadEvent();
+    void loadEvent(false);
   }, [loadEvent]);
+
+  useLiveSync(
+    useCallback(() => loadEvent(true), [loadEvent]),
+    5000,
+  );
 
   const handleSave = async (values: EventFormValues) => {
     if (!id) return;

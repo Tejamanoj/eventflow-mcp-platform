@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Clock, Edit3, Plus, Trash2, UserCheck } from 'lucide-react';
 import { apiRequest, ApiError } from '../../lib/api';
+import { useLiveSync } from '../../lib/useLiveSync';
 import { EventItem, EventSession } from '../../types';
 import { EmptyState } from '../../components/ui/EmptyState';
 
@@ -75,6 +76,8 @@ export function SchedulePage() {
   useEffect(() => {
     void loadSessions();
   }, [loadSessions]);
+
+  useLiveSync(loadSessions, 5000);
 
   const onSubmit = async (values: SessionValues) => {
     if (!selectedEventId) return;
@@ -177,41 +180,44 @@ export function SchedulePage() {
                 MCP (`create_event_session`).
               </p>
             ) : (
-              <div className="mt-5 space-y-4">
+              <div className="relative mt-5 space-y-4 before:absolute before:bottom-3 before:left-3 before:top-3 before:w-0.5 before:bg-rose-200">
                 {sessions.map((session) => (
                   <div
                     key={session.id}
-                    className="flex items-start justify-between gap-4 rounded-xl border border-rose-200/80 bg-[#FFF7F9] p-4 shadow-[0_3px_0_0_#F7DCE3]"
+                    className="relative pl-8"
                   >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-[#B84A62] px-2.5 py-0.5 text-xs font-bold text-white">
-                          {session.startTime} – {session.endTime}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                          <UserCheck className="h-3.5 w-3.5 text-slate-400" />
-                          {session.speaker}
-                        </span>
+                    <span className="absolute left-1.5 top-5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#B84A62] shadow-sm" />
+                    <div className="flex items-start justify-between gap-4 rounded-xl border border-rose-200/80 bg-[#FFF7F9] p-4 shadow-[0_3px_0_0_#F7DCE3]">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-md bg-[#B84A62] px-2.5 py-0.5 text-xs font-bold text-white">
+                            {session.startTime} – {session.endTime}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+                            <UserCheck className="h-3.5 w-3.5 text-slate-400" />
+                            {session.speaker}
+                          </span>
+                        </div>
+                        <h3 className="mt-2 text-sm font-bold text-slate-900">{session.title}</h3>
+                        <p className="mt-1 text-xs text-slate-600">{session.description}</p>
                       </div>
-                      <h3 className="mt-2 text-sm font-bold text-slate-900">{session.title}</h3>
-                      <p className="mt-1 text-xs text-slate-600">{session.description}</p>
-                    </div>
 
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => handleEdit(session)}
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-100 hover:text-slate-800"
-                      >
-                        <Edit3 className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(session.id)}
-                        className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-100 hover:text-rose-700"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleEdit(session)}
+                          className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-100 hover:text-slate-800"
+                        >
+                          <Edit3 className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(session.id)}
+                          className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-100 hover:text-rose-700"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

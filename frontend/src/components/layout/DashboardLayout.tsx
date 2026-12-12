@@ -89,8 +89,12 @@ export function DashboardLayout() {
             })}
           </nav>
 
-          {/* Right User & Sign out */}
+          {/* Right User & Live Sync & Sign out */}
           <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-2.5 py-1 text-[11px] font-bold text-emerald-700 md:inline-flex">
+              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-500" />
+              Auto-Sync Live
+            </div>
             <div className="hidden text-right sm:block">
               <p className="text-xs font-bold text-slate-800">{user?.name}</p>
               <p className="text-[11px] text-slate-500">{user?.email}</p>

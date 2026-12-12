@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BarChart3, IndianRupee, Percent, Users } from 'lucide-react';
 import { apiRequest, ApiError } from '../../lib/api';
 import { formatInr } from '../../lib/format';
+import { useLiveSync } from '../../lib/useLiveSync';
 import { DashboardOverview, EventAnalytics } from '../../types';
 import { StatCard } from '../../components/ui/StatCard';
 
@@ -12,21 +13,29 @@ export function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await apiRequest<DashboardOverview>('/api/analytics/overview');
-        setOverview(res);
-        if (res.eventPerformance.length > 0) {
-          setSelectedEventId(res.eventPerformance[0].id);
-        }
-      } catch (err) {
+  const loadOverview = useCallback(async (silent = false) => {
+    try {
+      const res = await apiRequest<DashboardOverview>('/api/analytics/overview');
+      setOverview(res);
+      setSelectedEventId((prev) => prev || res.eventPerformance[0]?.id || '');
+      setError(null);
+    } catch (err) {
+      if (!silent) {
         setError(err instanceof ApiError ? err.message : 'Failed to load analytics.');
-      } finally {
-        setLoading(false);
       }
-    })();
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadOverview(false);
+  }, [loadOverview]);
+
+  useLiveSync(
+    useCallback(() => loadOverview(true), [loadOverview]),
+    5000,
+  );
 
   useEffect(() => {
     if (!selectedEventId) return;
