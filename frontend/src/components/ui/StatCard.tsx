@@ -17,7 +17,7 @@ const ACCENT_MAP = {
 
 export function StatCard({ label, value, subtext, icon: Icon, accent = 'indigo' }: StatCardProps) {
   return (
-    <div className="card-3d p-5 hover:-translate-y-0.5">
+    <div className="card-3d p-5 hover:-translate-y-1">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-rose-700/75">

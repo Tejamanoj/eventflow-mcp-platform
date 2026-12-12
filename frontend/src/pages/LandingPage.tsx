@@ -139,9 +139,43 @@ export function LandingPage() {
           </Link>
         </div>
 
+        {/* Moving MCP Tools Marquee */}
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-rose-200/80 bg-white/80 py-2.5 shadow-sm">
+          <div className="animate-marquee items-center gap-4 px-4">
+            {[
+              'create_event',
+              'get_events',
+              'get_event_details',
+              'update_event',
+              'publish_event',
+              'delete_event',
+              'create_event_session',
+              'get_event_registrations',
+              'get_event_analytics',
+              'create_event',
+              'get_events',
+              'get_event_details',
+              'update_event',
+              'publish_event',
+              'delete_event',
+              'create_event_session',
+              'get_event_registrations',
+              'get_event_analytics',
+            ].map((tool, idx) => (
+              <span
+                key={`${tool}-${idx}`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-200 bg-[#FFF7F9] px-3 py-1 font-mono text-[11px] font-bold text-[#9F3A52]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B84A62]" />
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* Wide 3D Staggered Workflow Deck */}
-        <div className="mt-14 grid gap-6 text-left md:grid-cols-3">
-          <div className="card-3d p-6 md:-rotate-1 md:hover:rotate-0">
+        <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
+          <div className="card-3d animate-float-slow p-6 md:-rotate-1 md:hover:rotate-0">
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-[#9F3A52]">
                 <Cpu className="h-5 w-5" />
@@ -157,7 +191,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="card-3d border-[#D87A8E] bg-gradient-to-b from-white to-[#FFF7F9] p-6 md:-translate-y-3">
+          <div className="card-3d animate-float-delayed border-[#D87A8E] bg-gradient-to-b from-white to-[#FFF7F9] p-6 md:-translate-y-3">
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white">
                 <Terminal className="h-5 w-5" />
@@ -173,7 +207,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="card-3d p-6 md:rotate-1 md:hover:rotate-0">
+          <div className="card-3d animate-float-slow p-6 md:rotate-1 md:hover:rotate-0">
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                 <Database className="h-5 w-5" />

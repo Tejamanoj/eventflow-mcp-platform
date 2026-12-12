@@ -43,7 +43,7 @@ export function RegisterPage() {
     <div className="grid min-h-screen bg-gradient-to-br from-[#FFF5F7] via-white to-[#FFF9FA] lg:grid-cols-2">
       {/* Left Form (Swapped position) */}
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
-        <div className="card-3d w-full max-w-md p-8">
+        <div className="card-3d animate-enter w-full max-w-md p-8">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-4 border-[#8F3247] bg-[#B84A62] text-white">
               <PlugZap className="h-5 w-5" />
@@ -138,9 +138,11 @@ export function RegisterPage() {
       </div>
 
       {/* Right Light Maroon 3D Showcase */}
-      <div className="hidden flex-col justify-center bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
-        <div className="mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
-          <span className="inline-block rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+      <div className="relative hidden flex-col justify-center overflow-hidden bg-gradient-to-br from-[#FBE8ED] to-[#F5D0DA] p-12 lg:flex">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/40 blur-2xl" />
+        <div className="animate-float-slow relative mx-auto max-w-md space-y-6 rounded-3xl border border-rose-200 bg-white/95 p-8 shadow-[10px_12px_0_0_#D88A9C]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#B84A62] px-3 py-1 text-xs font-bold text-white">
+            <span className="h-2 w-2 animate-ping rounded-full bg-emerald-300" />
             Free Forever Starter
           </span>
           <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
