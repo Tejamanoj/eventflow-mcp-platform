@@ -5,7 +5,19 @@
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: #faf9f6;
-    color: #0f172a;
+    background-color: #fff9fa;
+    color: #1f1216;
+  }
+}
+
+@layer components {
+  .card-3d {
+    @apply rounded-2xl border-2 border-rose-100 bg-white shadow-[0_6px_0_0_#F3D5DE] transition-transform duration-150;
+  }
+  .btn-3d-maroon {
+    @apply rounded-xl border-b-4 border-rose-950 bg-[#800020] text-white shadow-sm transition-all duration-100 hover:bg-[#6B0F2B] active:translate-y-0.5 active:border-b-0;
+  }
+  .btn-3d-white {
+    @apply rounded-xl border-2 border-rose-200 border-b-4 bg-white text-[#800020] transition-all duration-100 hover:bg-rose-50 active:translate-y-0.5 active:border-b-2;
   }
 }

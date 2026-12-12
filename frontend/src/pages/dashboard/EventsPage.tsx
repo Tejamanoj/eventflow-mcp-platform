@@ -148,7 +148,7 @@ export function EventsPage() {
             setFormError(null);
             setIsFormOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
+          className="btn-3d-maroon inline-flex items-center gap-2 px-4 py-2.5 text-sm font-bold"
         >
           <Plus className="h-4 w-4" />
           New Event
@@ -156,7 +156,7 @@ export function EventsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
+      <div className="card-3d flex flex-wrap items-center gap-3 p-4">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
@@ -173,10 +173,10 @@ export function EventsPage() {
               key={status}
               type="button"
               onClick={() => setStatusFilter(status)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                 statusFilter === status
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-stone-100 text-slate-600 hover:bg-stone-200'
+                  ? 'bg-[#800020] text-white shadow-[0_2px_0_0_#4C0519]'
+                  : 'bg-rose-50 text-[#800020] hover:bg-rose-100'
               }`}
             >
               {status === 'ALL' ? 'All' : status}
@@ -210,7 +210,7 @@ export function EventsPage() {
                 setFormError(null);
                 setIsFormOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+              className="btn-3d-maroon inline-flex items-center gap-2 px-4 py-2 text-sm font-bold"
             >
               <Plus className="h-4 w-4" />
               Create Event
@@ -222,7 +222,7 @@ export function EventsPage() {
           {events.map((event) => (
             <div
               key={event.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-slate-300"
+              className="card-3d flex flex-col justify-between p-5 hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -235,12 +235,12 @@ export function EventsPage() {
                     </div>
                     <Link
                       to={`/dashboard/events/${event.id}`}
-                      className="mt-2 block truncate text-lg font-bold text-slate-900 hover:text-teal-700"
+                      className="mt-2 block truncate text-lg font-extrabold text-slate-900 hover:text-[#800020]"
                     >
                       {event.title}
                     </Link>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800">
+                  <span className="shrink-0 rounded-lg bg-[#800020] px-2.5 py-1 text-xs font-bold text-white shadow-[0_2px_0_0_#4C0519]">
                     {formatInr(event.registrationFeeInr)}
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function EventsPage() {
                     <Link
                       to={`/e/${event.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-lg bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+                      className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-[#800020] hover:bg-rose-100"
                     >
                       Public
                       <ExternalLink className="h-3 w-3" />

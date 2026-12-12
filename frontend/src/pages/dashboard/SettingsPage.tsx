@@ -148,10 +148,10 @@ export function SettingsPage() {
       </div>
 
       {/* MCP Connection & Token Section */}
-      <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm">
+      <section className="card-3d p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-teal-50 p-2.5 text-teal-700">
+            <div className="rounded-xl bg-[#800020] p-2.5 text-white shadow-[0_3px_0_0_#4C0519]">
               <PlugZap className="h-5 w-5" />
             </div>
             <div>
@@ -173,7 +173,7 @@ export function SettingsPage() {
             Remote Streamable HTTP MCP Endpoint
           </p>
           <div className="mt-1.5 flex items-center justify-between gap-3">
-            <code className="truncate text-sm font-semibold text-teal-700">{mcpEndpoint}</code>
+            <code className="truncate text-sm font-bold text-[#800020]">{mcpEndpoint}</code>
             <button
               type="button"
               onClick={() => copyValue('endpoint', mcpEndpoint)}
@@ -204,7 +204,7 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={handleGenerateToken}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="btn-3d-maroon inline-flex items-center gap-2 px-4 py-2 text-sm font-bold"
           >
             <KeyRound className="h-4 w-4" />
             Generate MCP Token
@@ -217,12 +217,12 @@ export function SettingsPage() {
               <p className="text-xs font-bold text-amber-900">
                 1. Claude.ai Custom Connector URL (paste directly into Claude.ai → Connectors):
               </p>
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-teal-800">
+              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 font-mono text-xs text-[#800020]">
                 <span className="truncate">{`${mcpEndpoint}?token=${newlyCreatedToken}`}</span>
                 <button
                   type="button"
                   onClick={() => copyValue('connectorUrl', `${mcpEndpoint}?token=${newlyCreatedToken}`)}
-                  className="shrink-0 rounded bg-teal-600 px-2.5 py-1 font-sans text-xs font-semibold text-white hover:bg-teal-700"
+                  className="btn-3d-maroon shrink-0 px-2.5 py-1 font-sans text-xs font-bold"
                 >
                   {copiedKey === 'connectorUrl' ? 'Copied!' : 'Copy Connector URL'}
                 </button>
@@ -256,7 +256,7 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => copyValue('config', claudeConfigSnippet)}
-              className="text-xs font-semibold text-teal-700 hover:text-teal-800"
+              className="text-xs font-bold text-[#800020] hover:underline"
             >
               {copiedKey === 'config' ? 'Copied JSON!' : 'Copy JSON'}
             </button>
@@ -363,7 +363,7 @@ export function SettingsPage() {
             <button
               type="submit"
               disabled={profileForm.formState.isSubmitting}
-              className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+              className="btn-3d-maroon px-4 py-2 text-sm font-bold"
             >
               {profileForm.formState.isSubmitting ? 'Saving...' : 'Save Settings'}
             </button>
@@ -372,7 +372,7 @@ export function SettingsPage() {
 
         <section className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2">
-            <Shield className="h-4 w-4 text-teal-600" />
+            <Shield className="h-4 w-4 text-[#800020]" />
             <h2 className="text-base font-bold text-slate-900">Security &amp; Password</h2>
           </div>
 

@@ -90,23 +90,20 @@ export function PublicEventPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-teal-600 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-[#FFF9FA]">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#800020] border-t-transparent" />
       </div>
     );
   }
 
   if (loadError || !event) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6] px-4 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Event Not Available</h1>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFF9FA] px-4 text-center">
+        <h1 className="text-2xl font-extrabold text-slate-900">Event Not Available</h1>
         <p className="mt-2 max-w-md text-sm text-slate-600">
           {loadError || 'This event may still be in draft mode or the link may be incorrect.'}
         </p>
-        <Link
-          to="/"
-          className="mt-6 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-        >
+        <Link to="/" className="btn-3d-maroon mt-6 px-4 py-2 text-sm font-bold">
           Back to EventFlow
         </Link>
       </div>
@@ -116,16 +113,16 @@ export function PublicEventPage() {
   const registrationClosed = event.isFull || event.isDeadlinePassed;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6]">
-      <header className="border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen bg-[#FFF9FA]">
+      <header className="border-b-2 border-rose-100 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border-b-2 border-rose-950 bg-[#800020] text-white">
               <PlugZap className="h-4 w-4" />
             </div>
-            <span className="text-sm font-bold text-slate-900">EventFlow</span>
+            <span className="text-sm font-extrabold text-[#800020]">EventFlow</span>
           </Link>
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-semibold text-rose-900/70">
             Hosted by {event.organization?.name}
           </span>
         </div>
@@ -133,7 +130,7 @@ export function PublicEventPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
         {event.bannerUrl ? (
-          <div className="mb-8 overflow-hidden rounded-2xl border border-stone-200 bg-slate-900 shadow-sm">
+          <div className="card-3d mb-8 overflow-hidden bg-rose-950">
             <img
               src={event.bannerUrl}
               alt={event.title}
@@ -145,12 +142,12 @@ export function PublicEventPage() {
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Left: Details & Schedule */}
           <div className="space-y-6 lg:col-span-2">
-            <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm sm:p-8">
+            <div className="card-3d p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-600/20">
+                <span className="rounded-full bg-[#800020] px-3 py-1 text-xs font-bold text-white">
                   {event.category}
                 </span>
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/20">
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-600/20">
                   {event.remainingSeats} / {event.capacity} seats available
                 </span>
               </div>
@@ -159,12 +156,12 @@ export function PublicEventPage() {
                 {event.title}
               </h1>
 
-              <div className="mt-6 grid gap-4 border-y border-stone-100 py-5 sm:grid-cols-2">
+              <div className="mt-6 grid gap-4 border-y-2 border-rose-50 py-5 sm:grid-cols-2">
                 <div className="flex items-start gap-3">
-                  <CalendarDays className="mt-0.5 h-5 w-5 text-teal-600" />
+                  <CalendarDays className="mt-0.5 h-5 w-5 text-[#800020]" />
                   <div>
-                    <p className="text-xs font-medium uppercase text-slate-500">Date &amp; Time</p>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-xs font-semibold uppercase text-slate-500">Date &amp; Time</p>
+                    <p className="text-sm font-bold text-slate-900">
                       {formatDate(event.eventDate)}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -174,30 +171,30 @@ export function PublicEventPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 text-teal-600" />
+                  <MapPin className="mt-0.5 h-5 w-5 text-[#800020]" />
                   <div>
-                    <p className="text-xs font-medium uppercase text-slate-500">Venue</p>
-                    <p className="text-sm font-semibold text-slate-900">{event.venue}</p>
+                    <p className="text-xs font-semibold uppercase text-slate-500">Venue</p>
+                    <p className="text-sm font-bold text-slate-900">{event.venue}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Ticket className="mt-0.5 h-5 w-5 text-teal-600" />
+                  <Ticket className="mt-0.5 h-5 w-5 text-[#800020]" />
                   <div>
-                    <p className="text-xs font-medium uppercase text-slate-500">Entry Fee</p>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-xs font-semibold uppercase text-slate-500">Entry Fee</p>
+                    <p className="text-sm font-bold text-[#800020]">
                       {formatInr(event.registrationFeeInr)}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-5 w-5 text-teal-600" />
+                  <Users className="mt-0.5 h-5 w-5 text-[#800020]" />
                   <div>
-                    <p className="text-xs font-medium uppercase text-slate-500">
+                    <p className="text-xs font-semibold uppercase text-slate-500">
                       Registration Deadline
                     </p>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-bold text-slate-900">
                       {formatDate(event.registrationDeadline)}
                     </p>
                   </div>
@@ -205,7 +202,7 @@ export function PublicEventPage() {
               </div>
 
               <div className="mt-6">
-                <h2 className="text-base font-bold text-slate-900">About this event</h2>
+                <h2 className="text-base font-extrabold text-slate-900">About this event</h2>
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">
                   {event.description}
                 </p>
@@ -213,10 +210,10 @@ export function PublicEventPage() {
             </div>
 
             {/* Schedule */}
-            <div className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm sm:p-8">
+            <div className="card-3d p-6 sm:p-8">
               <div className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-teal-600" />
-                <h2 className="text-lg font-bold text-slate-900">Event Schedule</h2>
+                <Clock className="h-5 w-5 text-[#800020]" />
+                <h2 className="text-lg font-extrabold text-slate-900">Event Schedule</h2>
               </div>
 
               {event.sessions && event.sessions.length > 0 ? (
@@ -224,13 +221,13 @@ export function PublicEventPage() {
                   {event.sessions.map((session) => (
                     <div
                       key={session.id}
-                      className="rounded-xl border border-stone-200/80 bg-[#FAF9F6] p-4"
+                      className="rounded-xl border-2 border-rose-100 bg-[#FFF9FA] p-4 shadow-[0_3px_0_0_#F3D5DE]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
+                        <span className="rounded-md bg-[#800020] px-2.5 py-1 text-xs font-bold text-white">
                           {session.startTime} – {session.endTime}
                         </span>
-                        <span className="text-xs font-medium text-slate-500">
+                        <span className="text-xs font-semibold text-slate-600">
                           Speaker: {session.speaker}
                         </span>
                       </div>
@@ -249,8 +246,8 @@ export function PublicEventPage() {
 
           {/* Right: Registration Card */}
           <div className="lg:col-span-1">
-            <div className="sticky top-6 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-slate-900">Register for Event</h2>
+            <div className="card-3d sticky top-6 p-6">
+              <h2 className="text-lg font-extrabold text-slate-900">Register for Event</h2>
               <p className="mt-1 text-xs text-slate-500">
                 {event.registrationFeeInr > 0
                   ? `Fee: ${formatInr(event.registrationFeeInr)} (Offline payment workflow)`
@@ -304,14 +301,14 @@ export function PublicEventPage() {
                   ) : null}
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-bold text-slate-700">
                       Full Name *
                     </label>
                     <input
                       type="text"
                       {...register('participantName')}
                       placeholder="Priya Nair"
-                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                      className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3 py-2 text-sm focus:border-[#800020] focus:outline-none"
                     />
                     {errors.participantName ? (
                       <p className="mt-1 text-xs text-rose-600">
@@ -321,14 +318,14 @@ export function PublicEventPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-bold text-slate-700">
                       Email Address *
                     </label>
                     <input
                       type="email"
                       {...register('participantEmail')}
                       placeholder="priya@university.edu"
-                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                      className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3 py-2 text-sm focus:border-[#800020] focus:outline-none"
                     />
                     {errors.participantEmail ? (
                       <p className="mt-1 text-xs text-rose-600">
@@ -338,33 +335,33 @@ export function PublicEventPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-bold text-slate-700">
                       Phone Number
                     </label>
                     <input
                       type="tel"
                       {...register('participantPhone')}
                       placeholder="+91 98765 43210"
-                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                      className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3 py-2 text-sm focus:border-[#800020] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-bold text-slate-700">
                       College / Organization
                     </label>
                     <input
                       type="text"
                       {...register('affiliation')}
                       placeholder="SRM University AP"
-                      className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                      className="mt-1 w-full rounded-xl border-2 border-rose-100 px-3 py-2 text-sm focus:border-[#800020] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-50"
+                    className="btn-3d-maroon w-full px-4 py-2.5 text-sm font-bold disabled:opacity-50"
                   >
                     {isSubmitting ? 'Submitting...' : 'Complete Registration'}
                   </button>

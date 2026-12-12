@@ -304,7 +304,7 @@ export function EventFormModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-xl bg-teal-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-50"
+              className="btn-3d-maroon px-5 py-2 text-sm font-bold disabled:opacity-50"
             >
               {isSubmitting ? 'Saving...' : editingEvent ? 'Save Changes' : 'Create Event'}
             </button>

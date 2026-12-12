@@ -9,21 +9,21 @@ interface StatCardProps {
 }
 
 const ACCENT_MAP = {
-  indigo: 'bg-teal-50 text-teal-700 ring-1 ring-teal-600/15',
-  emerald: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15',
-  amber: 'bg-amber-50 text-amber-700 ring-1 ring-amber-600/15',
-  violet: 'bg-slate-100 text-slate-800 ring-1 ring-slate-600/15',
+  indigo: 'bg-[#800020] text-white shadow-[0_3px_0_0_#4C0519]',
+  emerald: 'bg-emerald-600 text-white shadow-[0_3px_0_0_#065F46]',
+  amber: 'bg-amber-500 text-white shadow-[0_3px_0_0_#B45309]',
+  violet: 'bg-rose-100 text-[#800020] shadow-[0_3px_0_0_#FECDD3]',
 };
 
 export function StatCard({ label, value, subtext, icon: Icon, accent = 'indigo' }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-stone-300">
+    <div className="card-3d p-5 hover:-translate-y-0.5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-rose-900/60">
             {label}
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-slate-900">
+          <p className="mt-2 text-2xl font-extrabold tracking-tight tabular-nums text-slate-900">
             {value}
           </p>
           {subtext ? <p className="mt-1 text-xs text-slate-500">{subtext}</p> : null}

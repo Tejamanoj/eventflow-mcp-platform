@@ -98,7 +98,7 @@ export function AnalyticsPage() {
       </div>
 
       {/* Per-event bar comparison */}
-      <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm">
+      <div className="card-3d p-6">
         <h2 className="text-base font-bold text-slate-900">Utilization by Event</h2>
         {overview.eventPerformance.length === 0 ? (
           <p className="mt-4 text-sm text-slate-500">Create an event to inspect utilization.</p>
@@ -112,9 +112,9 @@ export function AnalyticsPage() {
                     {ev.activeRegistrations} / {ev.capacity} ({ev.utilizationPercent}%)
                   </span>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-stone-100">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-rose-100">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-teal-600 to-emerald-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#800020] to-rose-600"
                     style={{ width: `${Math.min(100, ev.utilizationPercent)}%` }}
                   />
                 </div>
@@ -126,7 +126,7 @@ export function AnalyticsPage() {
 
       {/* Single-event drilldown */}
       {overview.eventPerformance.length > 0 ? (
-        <div className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <div className="card-3d p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-slate-900">Event Drilldown</h2>
@@ -161,9 +161,9 @@ export function AnalyticsPage() {
                   {eventAnalytics.paymentPendingRegistrations}
                 </p>
               </div>
-              <div className="rounded-lg bg-stone-50 p-4">
+              <div className="rounded-xl bg-rose-50/70 p-4">
                 <p className="text-xs font-medium text-slate-500">Remaining Seats</p>
-                <p className="mt-1 text-xl font-bold text-teal-700">
+                <p className="mt-1 text-xl font-extrabold text-[#800020]">
                   {eventAnalytics.remainingSeats}
                 </p>
               </div>

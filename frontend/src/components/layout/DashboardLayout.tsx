@@ -34,45 +34,45 @@ export function DashboardLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#111418] px-4 py-5 text-slate-200">
+    <div className="flex h-full flex-col justify-between bg-[#5C0B22] px-4 py-5 text-rose-100">
       <div>
         <div className="flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm ring-1 ring-teal-400/30">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border-b-4 border-rose-200 bg-white text-[#800020] shadow-md">
               <PlugZap className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-base font-bold tracking-tight text-white">EventFlow</span>
-              <span className="block text-[11px] font-medium text-teal-400">
-                MCP Operations
+              <span className="text-base font-extrabold tracking-tight text-white">EventFlow</span>
+              <span className="block text-[11px] font-medium text-rose-200">
+                Claude MCP Studio
               </span>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-white/10 lg:hidden"
+            className="rounded-lg p-1 text-rose-200 hover:bg-white/10 lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3">
-          <p className="truncate text-xs font-semibold text-white">
+        <div className="mt-6 rounded-2xl border border-rose-300/25 bg-[#460719] px-3.5 py-3 shadow-[0_4px_0_0_rgba(0,0,0,0.22)]">
+          <p className="truncate text-xs font-bold text-white">
             {user?.organization.name}
           </p>
           <div className="mt-1 flex items-center justify-between">
-            <span className="text-[11px] font-medium text-slate-400">
-              {user?.organization.plan} Tier
+            <span className="text-[11px] font-medium text-rose-200">
+              {user?.organization.plan} Plan
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
               Live
             </span>
           </div>
         </div>
 
-        <nav className="mt-6 space-y-1">
+        <nav className="mt-6 space-y-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -82,10 +82,10 @@ export function DashboardLayout() {
                 end={item.end}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-teal-600/15 text-teal-300 ring-1 ring-inset ring-teal-500/30'
-                      : 'text-slate-400 hover:bg-white/[0.06] hover:text-white'
+                      ? 'border-b-4 border-rose-200 bg-white text-[#800020] shadow-md'
+                      : 'text-rose-100/85 hover:bg-white/10 hover:text-white'
                   }`
                 }
               >
@@ -97,15 +97,15 @@ export function DashboardLayout() {
         </nav>
       </div>
 
-      <div className="border-t border-white/10 pt-4">
+      <div className="border-t border-rose-300/20 pt-4">
         <div className="mb-3 px-2">
-          <p className="truncate text-sm font-semibold text-white">{user?.name}</p>
-          <p className="truncate text-xs text-slate-400">{user?.email}</p>
+          <p className="truncate text-sm font-bold text-white">{user?.name}</p>
+          <p className="truncate text-xs text-rose-200/80">{user?.email}</p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-rose-100 transition hover:bg-white/15 hover:text-white"
         >
           <LogOut className="h-4 w-4" />
           <span>Sign out</span>
@@ -115,9 +115,9 @@ export function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6]">
+    <div className="min-h-screen bg-[#FFF9FA]">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-800/80 bg-[#111418] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r-2 border-rose-950/30 bg-[#5C0B22] shadow-xl lg:block">
         {sidebarContent}
       </aside>
 
@@ -125,10 +125,10 @@ export function DashboardLayout() {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-rose-950/50 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-[#111418] shadow-2xl">
+          <aside className="relative z-10 w-64 bg-[#5C0B22] shadow-2xl">
             {sidebarContent}
           </aside>
         </div>
@@ -136,15 +136,15 @@ export function DashboardLayout() {
 
       {/* Main Content */}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-stone-200/80 bg-[#FAF9F6]/90 px-4 backdrop-blur-md sm:px-6 lg:hidden">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b-2 border-rose-100 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-1.5 text-slate-700 hover:bg-stone-200/60"
+            className="rounded-lg p-1.5 text-[#800020] hover:bg-rose-50"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="text-sm font-bold tracking-tight text-slate-900">EventFlow</span>
+          <span className="text-sm font-extrabold tracking-tight text-[#800020]">EventFlow</span>
           <div className="w-8" />
         </header>
 

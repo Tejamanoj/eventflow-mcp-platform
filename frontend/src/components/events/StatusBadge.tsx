@@ -20,7 +20,7 @@ export function RegistrationStatusBadge({ status }: { status: RegistrationStatus
   const styles: Record<RegistrationStatus, string> = {
     CONFIRMED: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
     PAYMENT_PENDING: 'bg-amber-50 text-amber-800 ring-amber-600/20',
-    CANCELLED: 'bg-stone-100 text-slate-600 ring-slate-500/20',
+    CANCELLED: 'bg-slate-100 text-slate-600 ring-slate-500/20',
   };
 
   const label: Record<RegistrationStatus, string> = {
@@ -40,9 +40,9 @@ export function RegistrationStatusBadge({ status }: { status: RegistrationStatus
 
 export function ActivitySourceBadge({ source }: { source: ActivitySource }) {
   const styles: Record<ActivitySource, string> = {
-    MCP: 'bg-teal-50 text-teal-700 ring-teal-600/20',
-    DASHBOARD: 'bg-stone-100 text-slate-700 ring-slate-500/20',
-    PUBLIC: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+    MCP: 'bg-rose-50 text-[#800020] ring-rose-300',
+    DASHBOARD: 'bg-slate-100 text-slate-700 ring-slate-300',
+    PUBLIC: 'bg-amber-50 text-amber-800 ring-amber-300',
   };
 
   const label: Record<ActivitySource, string> = {

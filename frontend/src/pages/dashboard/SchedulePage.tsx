@@ -233,7 +233,7 @@ export function SchedulePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                  className="btn-3d-maroon inline-flex flex-1 items-center justify-center gap-1.5 px-4 py-2 text-sm font-bold disabled:opacity-50"
                 >
                   <Plus className="h-4 w-4" />
                   {isSubmitting
@@ -284,7 +284,7 @@ export function SchedulePage() {
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
+                        <span className="rounded-md bg-[#800020] px-2.5 py-0.5 text-xs font-bold text-white">
                           {session.startTime} – {session.endTime}
                         </span>
                         <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
