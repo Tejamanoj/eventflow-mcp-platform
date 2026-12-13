@@ -1,114 +1,167 @@
-# EventFlow — Claude-Powered Event Management SaaS
+<div align="center">
+
+# EventFlow
+
+### Claude-Powered Event Management SaaS — Zero AI Inside the App
 
 > **"Manage your entire event operation through natural language. Let Claude handle the thinking while EventFlow handles the execution."**
 
-EventFlow is a multi-tenant event management SaaS built on a **Zero-AI backend architecture**: customers use their own Claude subscription to think, plan, and draft in natural language, while Claude connects to EventFlow's remote **Model Context Protocol (MCP)** server over **Streamable HTTP** to execute operations directly against PostgreSQL.
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-B84A62?style=flat-square)
+![Zero AI](https://img.shields.io/badge/Embedded_AI-None_(Zero_Inference_Cost)-10B981?style=flat-square)
 
-EventFlow contains **zero AI SDKs, zero AI API keys, and zero AI inference costs**.
+[Live App](https://eventflow-mcp-platform-frontend-dbg.vercel.app/) · [Health Check](https://eventflow-backend-6two.onrender.com/health) · [MCP Setup Guide](./MCP_SETUP.md) · [5-Min Pitch Script](./PITCH_SCRIPT.md)
 
----
-
-## Live Production URLs
-
-| Component | URL |
-|---|---|
-| **Frontend (Vercel)** | https://eventflow-mcp-platform-frontend-dbg.vercel.app/ |
-| **Backend API (Render)** | https://eventflow-backend-6two.onrender.com |
-| **Health Check** | https://eventflow-backend-6two.onrender.com/health |
-| **Remote MCP Endpoint** | https://eventflow-backend-6two.onrender.com/mcp |
-
-> **Evaluator Quick Start:** Register an organizer account on the Frontend URL (or sign in), go to **Settings → Generate MCP Token**, and paste the **Claude.ai Custom Connector URL** (`https://eventflow-backend-6two.onrender.com/mcp?token=...`) into Claude.ai → Connectors. See [MCP_SETUP.md](./MCP_SETUP.md) for full details.
+</div>
 
 ---
 
-## 1. Business Problem & Solution
+## Live Production Deployment
 
-### Problem
-Colleges, hackathon organizers, student clubs, startups, and corporate teams rely on fragmented tools (forms, spreadsheets, chat announcements, manual schedules) to run events. This causes duplicate entries, out-of-sync capacity counts, and heavy manual coordination.
+| Component | Endpoint | Status |
+|---|---|---|
+| **Frontend (Vercel)** | https://eventflow-mcp-platform-frontend-dbg.vercel.app/ | Live |
+| **Backend API (Render)** | https://eventflow-backend-6two.onrender.com | Live |
+| **Health Check** | https://eventflow-backend-6two.onrender.com/health | `200 OK` (`database: connected`, `aiDependencies: none`) |
+| **Remote MCP Endpoint** | https://eventflow-backend-6two.onrender.com/mcp | Streamable HTTP (`POST /mcp`) |
 
-### Solution
-EventFlow centralizes event creation, schedules, public registration pages, attendee lists, and analytics in one SaaS platform — and exposes every operational workflow through a **remote MCP server** so organizers can control it conversationally in Claude or manage it directly through the web dashboard.
+> **Evaluator Quick Start:**
+> 1. Register an organizer account on the [Live App](https://eventflow-mcp-platform-frontend-dbg.vercel.app/register) (or sign in).
+> 2. Open **Settings → Generate MCP Token** and click **Copy Connector URL**.
+> 3. In **Claude.ai → Settings → Connectors → Add custom connector**, paste the URL, keep **No sign-in**, and click **Add**.
+> 4. Ask Claude to create an event (e.g. *InnovateX 2027*), see it auto-sync into the EventFlow dashboard, edit it, and ask Claude to fetch the updated record. Full guide: [MCP_SETUP.md](./MCP_SETUP.md).
+
+---
+
+## 1. Problem & Solution
+
+### The Problem
+Colleges, hackathon organizers, student clubs, startups, and community teams juggle disconnected tools (forms, spreadsheets, chat announcements, manual schedules) to run events. This causes duplicate registrations, stale seat counts, and repetitive manual work.
+
+### The EventFlow Solution
+EventFlow centralizes event operations—CRUD, chronological schedules, live public registration pages (`/e/:slug`), duplicate/capacity guards, and analytics—into one SaaS platform controlled **either via the web dashboard or conversationally through Claude**.
+
+### Why EventFlow Has Zero Embedded AI
+- Customers use **their own Claude subscription** for all reasoning, drafting, and planning.
+- Claude connects to EventFlow over the official **Model Context Protocol (MCP)** (`StreamableHTTPServerTransport`).
+- EventFlow contains **zero AI SDKs, zero AI API keys, and zero AI inference costs**, keeping SaaS gross margins high (~96%+ on paid plans).
 
 ---
 
 ## 2. System Architecture
 
 ```text
-+---------------------------------------------------------------+
-|  Customer's Claude Client (Claude Desktop / Claude.ai / CLI)  |
-|  - Natural language reasoning & content generation            |
-|  - Paid by customer's own Claude subscription                 |
-+-------------------------------+-------------------------------+
-                                |
-                                | Streamable HTTP (POST /mcp)
-                                | Auth: Bearer ef_live_<token>
-                                v
-+---------------------------------------------------------------+
-|        EventFlow Backend (Node.js + Express + TypeScript)     |
-|                                                               |
-|  [ MCP Server (/mcp) ]            [ REST API (/api/*) ]       |
-|  @modelcontextprotocol/sdk        JWT Auth + Zod Validation   |
-|  9 Production MCP Tools           Dashboard & Public APIs     |
-|           |                                   |               |
-|           +-----------------+-----------------+               |
-|                             v                                 |
-|                Shared Domain Services (Zero AI)               |
-|           Event | Session | Registration | Analytics          |
-+-----------------------------+---------------------------------+
-                              |
-                              v
-+---------------------------------------------------------------+
-|             PostgreSQL + Prisma ORM (Persistent DB)           |
-|  organizations | users | events | event_sessions              |
-|  registrations | activity_logs | mcp_tokens                   |
-+---------------------------------------------------------------+
-                              ^
-                              | HTTPS REST (/api/*)
-+---------------------------------------------------------------+
-|       EventFlow Frontend (React + Vite + Tailwind CSS)        |
-|  Landing & Pricing | Public /e/:slug | Organizer Dashboard    |
-+---------------------------------------------------------------+
++-------------------------------------------------------------------+
+|  Customer's Claude Client (Claude.ai / Claude Desktop / CLI)      |
+|  - Natural-language reasoning & parameter extraction              |
+|  - Paid by the customer's own Claude subscription                 |
++---------------------------------+---------------------------------+
+                                  |
+                                  | Streamable HTTP (POST /mcp)
+                                  | Auth: Bearer / ?token=ef_live_...
+                                  v
++-------------------------------------------------------------------+
+|          EventFlow Backend (Node.js + Express + TypeScript)       |
+|                                                                   |
+|  +---------------------------+   +-----------------------------+  |
+|  |  MCP Server (/mcp)        |   |  REST API (/api/*)          |  |
+|  |  @modelcontextprotocol/sdk|   |  JWT Auth + Zod Validation  |  |
+|  |  9 Production MCP Tools   |   |  Dashboard & Public Routes  |  |
+|  +-------------+-------------+   +--------------+--------------+  |
+|                |                                |                 |
+|                +---------------+----------------+                 |
+|                                v                                  |
+|                 Shared Domain Services (Zero AI)                  |
+|            Event | Session | Registration | Analytics             |
++--------------------------------+----------------------------------+
+                                 |
+                                 v
++-------------------------------------------------------------------+
+|             PostgreSQL + Prisma ORM (Persistent DB)               |
+|  organizations | users | events | event_sessions                  |
+|  registrations | activity_logs | mcp_tokens                       |
++--------------------------------+----------------------------------+
+                                 ^
+                                 | HTTPS REST (/api/*)
+                                 |
++-------------------------------------------------------------------+
+|        EventFlow Frontend (React + Vite + Tailwind CSS)           |
+|  Interactive Landing | Public /e/:slug Pass | Auto-Sync Dashboard |
++-------------------------------------------------------------------+
 ```
 
 ---
 
-## 3. Technology Stack
+## 3. Core Features
 
+- **Authentication & Multi-Tenancy:** JWT sessions, bcrypt password hashing, organization-scoped isolation across both REST and MCP.
+- **Auto-Syncing Dashboard (`5s` live polling + focus refresh):**
+  - **Overview:** KPI cards, Claude MCP Prompt Playbook, Vertical Activity Timeline (`Claude MCP` vs `Dashboard` vs `Public Page`), Upcoming Event Passes, and SVG Seat Gauge.
+  - **Events:** Full CRUD, draft/publish/unpublish, duplicate, capacity progress meters, and public URL sharing.
+  - **Registrations:** Search/filter attendees, offline payment verification (`PAYMENT_PENDING` → `CONFIRMED`), cancellation, and CSV export.
+  - **Schedule:** Chronological session timeline with speaker assignments.
+  - **Analytics:** Per-event utilization bars, SVG Registration Mix donut chart, and offline fee tracking.
+  - **Settings:** Profile/organization management, password update, and 1-click Claude.ai Custom Connector URL + MCP token management.
+- **Public Event Pages (`/e/:slug`):** Responsive event details, chronological agenda, remaining seat counter, duplicate-email blocking, deadline enforcement, and transparent offline `PAYMENT_PENDING` registration workflow.
+
+---
+
+## 4. MCP Tools Reference
+
+Implemented with `@modelcontextprotocol/sdk` (`McpServer.registerTool` + `StreamableHTTPServerTransport`). See [MCP_SETUP.md](./MCP_SETUP.md) for setup details.
+
+| # | Tool Name | Purpose | Key Inputs |
+|---|---|---|---|
+| 1 | `create_event` | Create a new event in PostgreSQL | `title`, `description`, `category`, `date`, `start_time`, `end_time`, `venue`, `registration_deadline`, `capacity`, `registration_fee` |
+| 2 | `get_events` | List organizer's events | Optional `status`, `category` |
+| 3 | `get_event_details` | Full event record, sessions & seat stats | `event_id` |
+| 4 | `update_event` | Update title, capacity, pricing, dates, etc. | `event_id` + fields to update |
+| 5 | `delete_event` | Permanently delete an event | `event_id`, `confirm: true` |
+| 6 | `publish_event` | Validate and publish event + public URL | `event_id` |
+| 7 | `create_event_session` | Add chronological agenda session | `event_id`, `session_title`, `description`, `start_time`, `end_time`, `speaker` |
+| 8 | `get_event_registrations` | List attendees & payment statuses | `event_id` |
+| 9 | `get_event_analytics` | Capacity utilization & offline fee totals | `event_id` |
+
+---
+
+## 5. Technology Stack & Database Schema
+
+### Stack
 - **Frontend:** React 18, Vite, TypeScript, Tailwind CSS, Lucide React, React Router DOM, React Hook Form + Zod
-- **Backend:** Node.js, Express.js, TypeScript, Zod, Helmet, CORS, bcryptjs, JSON Web Tokens (JWT)
-- **MCP Server:** Official `@modelcontextprotocol/sdk` (`McpServer.registerTool` + `StreamableHTTPServerTransport`)
-- **Database:** PostgreSQL + Prisma ORM (migrations & seed script)
-- **Hosting Targets:** Vercel (Frontend), Render (Backend + Remote MCP + Managed PostgreSQL)
+- **Backend & MCP:** Node.js, Express.js, TypeScript, `@modelcontextprotocol/sdk`, Zod, Helmet, CORS, bcryptjs, JWT
+- **Database:** PostgreSQL + Prisma ORM
+- **Deployment:** Vercel (Frontend) + Render (Backend, Remote `/mcp`, Managed PostgreSQL)
+
+### Relational Schema (`backend/prisma/schema.prisma`)
+- `organizations` — Tenant workspace, `plan` (`FREE` | `PRO` | `BUSINESS`), contact details
+- `users` — Organizer accounts (`email` unique, bcrypt `passwordHash`, `role`, FK `organizationId`)
+- `events` — Event metadata, unique `slug`, capacity, INR fee, status (`DRAFT` | `PUBLISHED` | `CANCELLED`)
+- `event_sessions` — Chronological sessions (`startTime`, `endTime`, `speaker`, cascade delete)
+- `registrations` — Participant records, unique `(eventId, participantEmail)`, status (`CONFIRMED` | `PAYMENT_PENDING` | `CANCELLED`)
+- `activity_logs` — Audit trail tagged by `source` (`DASHBOARD` | `MCP` | `PUBLIC`)
+- `mcp_tokens` — SHA-256 hashed, revocable Bearer tokens (`ef_live_...`)
 
 ---
 
-## 4. Database Schema
-
-- **`organizations`**: Tenant workspace, `plan` (`FREE` | `PRO` | `BUSINESS`), contact email/phone, website
-- **`users`**: Organizer accounts (`email` unique, bcrypt `passwordHash`, `role`, FK to `organizations`)
-- **`events`**: `title`, unique `slug`, `description`, `category`, `eventDate`, `startTime`, `endTime`, `venue`, `registrationDeadline`, `capacity`, `registrationFeeInr`, `bannerUrl`, `status` (`DRAFT` | `PUBLISHED` | `CANCELLED`)
-- **`event_sessions`**: Chronological schedule items (`title`, `description`, `startTime`, `endTime`, `speaker`, FK `eventId` with cascade delete)
-- **`registrations`**: Participant records (`participantName`, `participantEmail`, `participantPhone`, `affiliation`, `status`: `CONFIRMED` | `PAYMENT_PENDING` | `CANCELLED`, unique `(eventId, participantEmail)`)
-- **`activity_logs`**: Audit trail tracking whether changes originated from `DASHBOARD`, `MCP`, or `PUBLIC`
-- **`mcp_tokens`**: SHA-256 hashed, revocable Bearer tokens (`ef_live_...`) scoping remote MCP requests to an organization
-
----
-
-## 5. Project Folder Structure
+## 6. Project Structure
 
 ```text
 eventflow/
 ├── .env.example
-├── docker-compose.yml
-├── render.yaml
-├── MCP_SETUP.md
-├── PITCH_SCRIPT.md
+├── docker-compose.yml              # Local PostgreSQL 16
+├── render.yaml                     # Render Blueprint (backend + managed Postgres)
+├── MCP_SETUP.md                    # Claude.ai, Claude Desktop & CLI connection guide
+├── PITCH_SCRIPT.md                 # 5-minute founder pitch script
 ├── README.md
 ├── backend/
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── prisma/
 │   │   ├── schema.prisma
+│   │   ├── migrations/
 │   │   └── seed.ts
 │   ├── src/
 │   │   ├── app.ts
@@ -125,193 +178,114 @@ eventflow/
     └── src/
         ├── App.tsx
         ├── context/AuthContext.tsx
-        ├── lib/ (api.ts, format.ts)
+        ├── lib/ (api.ts, format.ts, useLiveSync.ts)
         ├── components/ (layout, events, ui)
         └── pages/ (Landing, Login, Register, PublicEventPage, dashboard/*)
 ```
 
 ---
 
-## 6. Local Setup Instructions
-
-### Prerequisites
-- Node.js 20+
-- PostgreSQL 16+ (or Docker Desktop)
+## 7. Local Development & Testing
 
 ### 1) Start PostgreSQL
-Option A — Docker:
 ```bash
 docker compose up -d
 ```
-Option B — Local PostgreSQL: create a database named `eventflow` and configure `backend/.env`.
+*(Or point `backend/.env` `DATABASE_URL` to your local PostgreSQL instance.)*
 
 ### 2) Configure Environment Variables
-Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`.
+Copy `backend/.env.example` → `backend/.env` and `frontend/.env.example` → `frontend/.env`.
 
-| Variable | Where | Description |
+| Variable | Side | Description |
 |---|---|---|
 | `PORT` | Backend | HTTP port (default `4000`) |
 | `DATABASE_URL` | Backend | PostgreSQL connection string |
-| `JWT_SECRET` | Backend | Secret key (16+ chars) for signing JWTs |
-| `JWT_EXPIRES_IN` | Backend | JWT TTL (e.g. `7d`) |
-| `APP_BASE_URL` | Backend | Frontend URL for building public event links |
-| `API_BASE_URL` | Backend | Public backend URL shown in MCP Settings |
+| `JWT_SECRET` | Backend | Secret key (16+ chars) |
+| `JWT_EXPIRES_IN` | Backend | JWT expiration (e.g. `7d`) |
+| `APP_BASE_URL` | Backend | Frontend base URL for public event links |
+| `API_BASE_URL` | Backend | Backend base URL displayed in Settings |
 | `CORS_ORIGINS` | Backend | Comma-separated allowed origins |
-| `VITE_API_URL` | Frontend | Backend base URL |
+| `VITE_API_URL` | Frontend | Backend API URL |
 
-### 3) Run Migrations & Seed Data
+### 3) Migrate, Seed & Start Backend
 ```bash
 cd backend
 npm install
 npx prisma generate
 npx prisma migrate dev --name init
 npm run prisma:seed
-```
-
-### 4) Start Backend & MCP Server
-```bash
-cd backend
 npm run dev
 ```
-- Health check: `http://localhost:4000/health`
-- Remote MCP endpoint: `http://localhost:4000/mcp`
+Seeded demo credentials: `demo@eventflow.in` / `EventFlow@2026`
 
-### 5) Start Frontend
+### 4) Start Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
 
-### 6) Run Automated API & MCP Tests
+### 5) Run Automated Integration Tests
 ```bash
 cd backend
-npm run test:api
-npm run test:mcp
+npm run test:api   # REST API & PostgreSQL persistence tests
+npm run test:mcp   # Official MCP SDK Streamable HTTP & E2E tests
 ```
 
 ---
 
-## 7. Demo / Test Credentials
-
-Seeded demo organizer account (after running `npm run prisma:seed`):
-- **Email:** `demo@eventflow.in`
-- **Password:** `EventFlow@2026`
-
----
-
-## 8. MCP Tools Reference
-
-See [MCP_SETUP.md](./MCP_SETUP.md) for full Claude connection instructions.
-
-Implemented tools:
-1. `create_event`
-2. `get_events`
-3. `get_event_details`
-4. `update_event`
-5. `delete_event`
-6. `publish_event`
-7. `create_event_session`
-8. `get_event_registrations`
-9. `get_event_analytics`
-
----
-
-## 9. SaaS Business Model & Financial Projections (INR)
-
-> **Note:** All customer counts and revenue targets below are forward-looking projections, not achieved traction.
-
-### Pricing Plans
-| Plan | Price | Limits & Value |
-|---|---|---|
-| **Free** | ₹0 / month | Up to 10 events, 500 participants/event, public pages, Claude MCP access |
-| **Pro** | ₹999 / month | Up to 50 events, 5,000 participants/event, schedule builder, analytics & CSV exports |
-| **Business** | ₹2,999 / month | Unlimited events, 50,000 capacity, org-wide audit trails & collaboration |
-
-### Unit Economics & Infrastructure Costs
-- **AI Inference Cost:** **₹0** (customers run reasoning on their own Claude subscription).
-- **Infrastructure Baseline:** Managed PostgreSQL + Render web service + Vercel frontend ≈ **₹1,800–₹2,500/month** (~$22–$30) in early stage, scaling to **< ₹15/month per active paid workspace**.
-- **Gross Margin (Pro @ ₹999/mo):** ~96–98% before payment gateway fees.
-
-### Go-To-Market & Growth Strategy
-- **First 100 Customers:** Direct outreach to college tech societies, hackathon leads, GDG chapters, and student incubation cells across India using the Free plan as a wedge and converting flagship fests/hackathons to Pro.
-- **1-Year Target (Projected):** 500 registered clubs/organizations, ~150 paying Pro/Business accounts (~₹1.8L MRR).
-- **3-Year Vision (Projected):** 5,000+ campuses, developer communities, and corporate training teams across India & APAC, adding verified online ticketing payouts (Razorpay/Cashfree) and multi-admin team roles.
-
----
-
-## 10. Known Limitations (v1 Scope)
-- **Offline Paid Registration Workflow:** Paid events do not charge cards online in v1; registrations are explicitly recorded as `PAYMENT_PENDING` with offline payment instructions, and organizers mark them `CONFIRMED` once verified.
-- **Single-User per Organization UI:** Data model supports multi-user organizations (`UserRole`), while v1 self-serve signup provisions one owner account per organization.
-- **Production Deployment:** Deployment manifests (`render.yaml`, `frontend/vercel.json`) are provided; live URLs require connecting a Render + Vercel account with production environment variables.
-
----
-
-## 11. REST API Reference
+## 8. REST API Reference
 
 All protected routes require `Authorization: Bearer <jwt_token>`.
 
 | Group | Method & Path | Description |
 |---|---|---|
-| **Health** | `GET /health` | Service, PostgreSQL, and MCP status check |
-| **Auth** | `POST /api/auth/register` | Create organization + owner account, returns JWT |
-| **Auth** | `POST /api/auth/login` | Authenticate user, returns JWT + profile |
+| **Health** | `GET /health` | Service, PostgreSQL, and zero-AI verification |
+| **Auth** | `POST /api/auth/register` | Create organization + owner account, return JWT |
+| **Auth** | `POST /api/auth/login` | Authenticate user, return JWT + profile |
 | **Auth** | `POST /api/auth/logout` | Client session sign-out |
 | **Auth** | `GET /api/auth/me` | Current user and organization profile |
-| **Events** | `GET /api/events` | List organization events (`status`, `category`, `search`) |
-| **Events** | `POST /api/events` | Create event (draft or published) |
+| **Events** | `GET /api/events` | List events (`status`, `category`, `search`) |
+| **Events** | `POST /api/events` | Create event |
 | **Events** | `GET /api/events/:eventId` | Full event details, sessions, and registrations |
 | **Events** | `PATCH /api/events/:eventId` | Update event fields |
 | **Events** | `POST /api/events/:eventId/publish` | Validate and publish event |
 | **Events** | `POST /api/events/:eventId/unpublish` | Revert event to draft |
-| **Events** | `POST /api/events/:eventId/duplicate` | Clone event and its sessions as a draft |
+| **Events** | `POST /api/events/:eventId/duplicate` | Clone event and its sessions |
 | **Events** | `DELETE /api/events/:eventId` | Delete event |
-| **Sessions** | `GET /api/events/:eventId/sessions` | List chronological event sessions |
-| **Sessions** | `POST /api/events/:eventId/sessions` | Add session to event |
-| **Sessions** | `PATCH /api/events/:eventId/sessions/:sessionId` | Update session details |
-| **Sessions** | `DELETE /api/events/:eventId/sessions/:sessionId` | Delete session |
+| **Sessions** | `GET/POST /api/events/:eventId/sessions` | List or add chronological sessions |
+| **Sessions** | `PATCH/DELETE /api/events/:eventId/sessions/:sessionId` | Update or delete a session |
 | **Registrations** | `GET /api/registrations` | List registrations (`eventId`, `status`, `search`) |
 | **Registrations** | `PATCH /api/registrations/:registrationId/status` | Update status (`CONFIRMED`, `PAYMENT_PENDING`, `CANCELLED`) |
 | **Analytics** | `GET /api/analytics/overview` | Dashboard KPIs, performance, upcoming events, activity |
 | **Analytics** | `GET /api/analytics/events/:eventId` | Single-event registration & fee breakdown |
 | **Settings** | `PATCH /api/settings/profile` | Update user name and organization details |
 | **Settings** | `POST /api/settings/password` | Change account password |
-| **Settings** | `GET /api/settings/mcp-tokens` | List active MCP tokens and endpoint URL |
-| **Settings** | `POST /api/settings/mcp-tokens` | Generate scoped `ef_live_...` MCP token |
+| **Settings** | `GET/POST /api/settings/mcp-tokens` | List or generate `ef_live_...` MCP tokens |
 | **Settings** | `DELETE /api/settings/mcp-tokens/:tokenId` | Revoke an MCP token |
 | **Public** | `GET /api/public/events/:slugOrId` | Public published event details & schedule |
 | **Public** | `POST /api/public/events/:slugOrId/register` | Public participant registration |
-| **MCP** | `POST /mcp` | Streamable HTTP MCP endpoint (`Authorization: Bearer ef_live_...`) |
+| **MCP** | `POST /mcp` | Streamable HTTP MCP endpoint |
 
 ---
 
-## 12. Production Deployment Guide (Render + Vercel)
+## 9. Business Model & Financial Projections (INR)
 
-### Step 1: Deploy Backend & PostgreSQL on Render
-1. Log in to [Render](https://render.com) → **New + → Blueprint**.
-2. Connect your GitHub repository (`Tejamanoj/eventflow-mcp-platform`).
-3. Render reads `render.yaml` and provisions:
-   - `eventflow-db` (Managed PostgreSQL)
-   - `eventflow-backend` (Node.js web service running `npx prisma migrate deploy` and `npm start`)
-4. Once `eventflow-backend` is live, note its URL (e.g., `https://eventflow-backend.onrender.com`).
-5. *(Optional)* In Render's **Shell** tab for `eventflow-backend`, run `npm run prisma:seed` to create the demo account (`demo@eventflow.in` / `EventFlow@2026`).
+> **Note:** All customer counts and revenue targets below are forward-looking projections, not achieved traction.
 
-### Step 2: Deploy Frontend on Vercel
-1. Log in to [Vercel](https://vercel.com) → **Add New Project** → import `Tejamanoj/eventflow-mcp-platform`.
-2. Set **Root Directory** to `frontend`.
-3. Add Environment Variable:
-   - `VITE_API_URL` = `https://<your-render-backend>.onrender.com`
-4. Deploy and note your Vercel URL (e.g., `https://eventflow-app.vercel.app`).
+| Plan | Price | Limits & Value |
+|---|---|---|
+| **Free** | ₹0 / month | Up to 10 events, 500 seats/event, public pages, Claude MCP access |
+| **Pro** | ₹999 / month | Up to 50 events, 5,000 seats/event, schedule builder, analytics & CSV exports |
+| **Business** | ₹2,999 / month | Unlimited events, 50,000 seats/event, org-wide audit trails & collaboration |
 
-### Step 3: Sync Production Environment Variables on Render
-In Render → `eventflow-backend` → **Environment**, set:
-- `APP_BASE_URL` = `https://<your-vercel-app>.vercel.app`
-- `API_BASE_URL` = `https://<your-render-backend>.onrender.com`
-- `CORS_ORIGINS` = `https://<your-vercel-app>.vercel.app`
+- **AI Inference Cost:** **₹0** (all reasoning runs on the customer's Claude subscription).
+- **Infrastructure Baseline:** Managed PostgreSQL + Render + Vercel ≈ **₹1,800–₹2,500/month** initially, scaling to **< ₹15/month per active paid workspace** (~96%+ gross margin on Pro).
+- **Go-To-Market (First 100 Customers):** Direct outreach to Indian college tech clubs, hackathon organizers, GDG chapters, and campus incubators using Free as a bottom-up wedge and converting flagship fests to Pro.
+- **1-Year / 3-Year Vision (Projected):** 500 active organizations (~150 paying, ~₹1.8L MRR) in Year 1; 5,000+ campuses and SME teams across India & APAC in Year 3 with integrated Razorpay/Cashfree payouts and multi-admin roles.
 
-Save changes so Render restarts with production URLs.
+---
 
-### Step 4: Verify Production Health & Remote MCP
-1. Visit `https://<your-render-backend>.onrender.com/health` → confirm HTTP `200` and `"database": "connected"`.
-2. Log in to your Vercel frontend → **Settings** → **Generate MCP Token** → follow [MCP_SETUP.md](./MCP_SETUP.md) to connect Claude to `https://<your-render-backend>.onrender.com/mcp`.
+## 10. Known Limitations (v1 Scope)
+- **Offline Paid Registration Workflow:** Paid events do not charge cards online in v1; registrations are recorded as `PAYMENT_PENDING` with offline instructions, and organizers mark them `CONFIRMED` once verified.
+- **Single-User per Organization UI:** The schema supports multi-user roles (`UserRole`), while v1 self-serve signup provisions one owner account per organization.
