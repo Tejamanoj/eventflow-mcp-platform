@@ -8,6 +8,19 @@ EventFlow contains **zero AI SDKs, zero AI API keys, and zero AI inference costs
 
 ---
 
+## Live Production URLs
+
+| Component | URL |
+|---|---|
+| **Frontend (Vercel)** | https://eventflow-mcp-platform-frontend-dbg.vercel.app/ |
+| **Backend API (Render)** | https://eventflow-backend-6two.onrender.com |
+| **Health Check** | https://eventflow-backend-6two.onrender.com/health |
+| **Remote MCP Endpoint** | https://eventflow-backend-6two.onrender.com/mcp |
+
+> **Evaluator Quick Start:** Register an organizer account on the Frontend URL (or sign in), go to **Settings → Generate MCP Token**, and paste the **Claude.ai Custom Connector URL** (`https://eventflow-backend-6two.onrender.com/mcp?token=...`) into Claude.ai → Connectors. See [MCP_SETUP.md](./MCP_SETUP.md) for full details.
+
+---
+
 ## 1. Business Problem & Solution
 
 ### Problem
